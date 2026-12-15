@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T23:32:28.017Z",
+ "updated": "2026-12-15T23:33:33.043Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -318,49 +318,6 @@
      "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-jphf5.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-jphf5_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
-  {
-   "id": "t20250622486s",
-   "mountain": "笠取山",
-   "date": "2025-06-22",
-   "lat": 35.8651,
-   "lng": 138.81857,
-   "pref": "埼玉県",
-   "elev": null,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-22-t20250622486s-0xvof.jpg",
-     "thumb": "photos/2025/2025-06-22-t20250622486s-0xvof_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-22-t20250622486s-esjll.jpg",
-     "thumb": "photos/2025/2025-06-22-t20250622486s-esjll_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-22-t20250622486s-pvhjo.jpg",
-     "thumb": "photos/2025/2025-06-22-t20250622486s-pvhjo_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-22-t20250622486s-ej7pc.jpg",
-     "thumb": "photos/2025/2025-06-22-t20250622486s-ej7pc_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-22-t20250622486s-66t18.jpg",
-     "thumb": "photos/2025/2025-06-22-t20250622486s-66t18_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-22-t20250622486s-26b6b.jpg",
-     "thumb": "photos/2025/2025-06-22-t20250622486s-26b6b_t.jpg"
     }
    ],
    "youtube": []
