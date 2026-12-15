@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:14:36.452Z",
+ "updated": "2026-12-15T11:21:01.666Z",
  "trips": [
   {
    "id": "t202611014rj4",
@@ -95,6 +95,54 @@
      "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-jphf5.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-jphf5_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20230715lceg",
+   "mountain": "雲取山",
+   "date": "2023-07-15",
+   "lat": 35.8556,
+   "lng": 138.9439,
+   "pref": "埼玉県",
+   "elev": 2017,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2023/2023-07-15-t20230715lceg-z706w.jpg",
+     "thumb": "photos/2023/2023-07-15-t20230715lceg-z706w_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2023/2023-07-15-t20230715lceg-b201v.jpg",
+     "thumb": "photos/2023/2023-07-15-t20230715lceg-b201v_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2023/2023-07-15-t20230715lceg-rebww.jpg",
+     "thumb": "photos/2023/2023-07-15-t20230715lceg-rebww_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2023/2023-07-15-t20230715lceg-hn32a.jpg",
+     "thumb": "photos/2023/2023-07-15-t20230715lceg-hn32a_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2023/2023-07-15-t20230715lceg-jhtxm.jpg",
+     "thumb": "photos/2023/2023-07-15-t20230715lceg-jhtxm_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2023/2023-07-15-t20230715lceg-6ne6o.jpg",
+     "thumb": "photos/2023/2023-07-15-t20230715lceg-6ne6o_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2023/2023-07-15-t20230715lceg-n9dep.jpg",
+     "thumb": "photos/2023/2023-07-15-t20230715lceg-n9dep_t.jpg"
     }
    ],
    "youtube": []
