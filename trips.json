@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:57:40.268Z",
+ "updated": "2026-12-15T11:59:10.097Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -470,6 +470,24 @@
      "type": "image",
      "src": "photos/2022/2022-10-08-t20221008luuk-ommf1.jpg",
      "thumb": "photos/2022/2022-10-08-t20221008luuk-ommf1_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t2021112840wl",
+   "mountain": "高尾山",
+   "date": "2021-11-28",
+   "lat": 35.6253,
+   "lng": 139.2436,
+   "pref": "東京都",
+   "elev": 599,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2021/2021-11-28-t2021112840wl-xduzy.jpg",
+     "thumb": "photos/2021/2021-11-28-t2021112840wl-xduzy_t.jpg"
     }
    ],
    "youtube": []
