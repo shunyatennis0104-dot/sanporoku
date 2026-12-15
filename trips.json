@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:43:42.895Z",
+ "updated": "2026-12-15T11:45:25.079Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -232,6 +232,24 @@
      "type": "image",
      "src": "photos/2026/2026-12-15-t20261215vnb5-u8prq.jpg",
      "thumb": "photos/2026/2026-12-15-t20261215vnb5-u8prq_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20261215iykx",
+   "mountain": "宝登山",
+   "date": "2026-12-15",
+   "lat": 36.09306,
+   "lng": 139.09167,
+   "pref": "埼玉県",
+   "elev": 497,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215iykx-wyiw9.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215iykx-wyiw9_t.jpg"
     }
    ],
    "youtube": []
