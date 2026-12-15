@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:04:35.887Z",
+ "updated": "2026-12-15T12:10:17.891Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -318,6 +318,97 @@
      "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-jphf5.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-jphf5_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20250608o7g5",
+   "mountain": "金峰山",
+   "date": "2025-06-08",
+   "lat": 35.8714,
+   "lng": 138.625,
+   "pref": "山梨県",
+   "elev": 2599,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-08-t20250608o7g5-0xr03.jpg",
+     "thumb": "photos/2025/2025-06-08-t20250608o7g5-0xr03_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-08-t20250608o7g5-81zka.jpg",
+     "thumb": "photos/2025/2025-06-08-t20250608o7g5-81zka_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-08-t20250608o7g5-02k76.jpg",
+     "thumb": "photos/2025/2025-06-08-t20250608o7g5-02k76_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-08-t20250608o7g5-rx8r7.jpg",
+     "thumb": "photos/2025/2025-06-08-t20250608o7g5-rx8r7_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-08-t20250608o7g5-4v9fp.jpg",
+     "thumb": "photos/2025/2025-06-08-t20250608o7g5-4v9fp_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20250607eeg3",
+   "mountain": "瑞牆山",
+   "date": "2025-06-07",
+   "lat": 35.8933,
+   "lng": 138.5919,
+   "pref": "山梨県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-mzkft.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-mzkft_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-eta9a.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-eta9a_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-7mjnk.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-7mjnk_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-x9tup.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-x9tup_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-0agg7.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-0agg7_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-kawai.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-kawai_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-kv1ei.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-kv1ei_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-ypfj4.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-ypfj4_t.jpg"
     }
    ],
    "youtube": []
