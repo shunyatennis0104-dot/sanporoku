@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:30:30.650Z",
+ "updated": "2026-12-15T11:33:25.762Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -35,6 +35,44 @@
      "type": "image",
      "src": "photos/2026/2026-12-15-t20261215hs6m-x3zm7.jpg",
      "thumb": "photos/2026/2026-12-15-t20261215hs6m-x3zm7_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t202612153p8d",
+   "mountain": "金峰山",
+   "date": "2026-12-15",
+   "lat": 35.8714,
+   "lng": 138.625,
+   "pref": "山梨県",
+   "elev": 2599,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-f88pa.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-f88pa_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-schfn.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-schfn_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-8k3bs.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-8k3bs_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-47g84.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-47g84_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-5e2n7.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-5e2n7_t.jpg"
     }
    ],
    "youtube": []
