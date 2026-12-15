@@ -72,7 +72,7 @@
       const r = await f(base + path, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opt.body ? { 'Content-Type': 'application/json' } : {}), ...(opt.headers || {}) } });
       if (!r.ok) {
         let msg = ''; try { msg = (await r.json()).message || ''; } catch (e) {}
-        const e = new Error(r.status === 401 ? 'トークンが無効です' : r.status === 404 ? 'リポジトリが見つからないか、トークンに権限がありません' : r.status === 409 ? '保存が重なりました。もう一度お試しください' : `GitHubエラー ${r.status} ${msg}`);
+        const e = new Error(r.status === 401 ? 'トークンが正しくありません' : r.status === 404 ? 'リポジトリが見つからないか、トークンに権限がありません' : r.status === 409 ? '保存が重なりました。もう一度お試しください' : `GitHubエラー ${r.status} ${msg}`);
         e.status = r.status; throw e;
       }
       return r.status === 204 ? null : (opt.raw ? r.text() : r.json());
