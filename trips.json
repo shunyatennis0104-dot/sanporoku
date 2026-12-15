@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:29:17.905Z",
+ "updated": "2026-12-15T11:30:30.650Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -121,11 +121,6 @@
      "type": "image",
      "src": "photos/2023/2023-07-15-t20230715lceg-z706w.jpg",
      "thumb": "photos/2023/2023-07-15-t20230715lceg-z706w_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2023/2023-07-15-t20230715lceg-b201v.jpg",
-     "thumb": "photos/2023/2023-07-15-t20230715lceg-b201v_t.jpg"
     },
     {
      "type": "image",
