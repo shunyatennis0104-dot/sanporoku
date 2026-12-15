@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>山歩録 管理</title>
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="apple-mobile-web-app-title" content="山歩録 管理">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{overflow:auto}
+header.top a{margin-left:auto;color:var(--ink);font-size:14px}
+header.top .btn{height:36px;font-size:13px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 120px;display:grid;gap:24px}
+h2.s{font-size:18px;margin:0 0 10px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px}
+.f label,.f>span{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
+.f input,.f textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:#fff}
+.f textarea{height:72px;padding:10px 12px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--ink);outline:none}
+.f select{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;background:#fff}
+.opts{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+.opts details{flex:1 1 280px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.opts summary{cursor:pointer;font-weight:500;font-size:14px}
+.chip .yt{position:absolute;left:4px;bottom:4px;background:#e53935;color:#fff;font-size:10px;border-radius:4px;padding:1px 5px;z-index:1}
+.hint{font-size:12.5px;color:var(--sub);margin-top:4px}
+.fg{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.loc .btn{height:44px;padding:0 12px}
+.drop{border:1.5px dashed #bbb;border-radius:12px;padding:28px 16px;text-align:center;color:var(--sub);cursor:pointer;background:var(--soft)}
+.drop.over{border-color:var(--ink);background:#fff}
+.drop b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.gcard{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.gcard.warn{border-color:#f3c4c2}
+.ghead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ghead .tag{font-size:12px;background:var(--soft);border-radius:12px;padding:3px 10px;color:var(--sub)}
+.ghead .tag.red{background:#fff3f2;color:var(--red)}
+.ghead .x{margin-left:auto;width:36px;height:36px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.chip{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-size:11px;color:var(--sub);text-align:center;padding:2px;word-break:break-all}
+.chip img,.chip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chip button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:13px;border:0;background:#000b;color:#fff;font-size:14px;line-height:26px;padding:0;z-index:1}
+.chip .v{position:absolute;left:4px;bottom:4px;background:#000b;color:#fff;font-size:10px;border-radius:4px;padding:1px 5px;z-index:1}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:500;flex-wrap:wrap}
+.savebar .prog{flex:1;font-size:13.5px;color:var(--sub);min-width:160px}
+.bar{height:4px;background:var(--soft);border-radius:2px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .2s}
+.list .row{border-bottom:1px solid var(--line)}
+.modal{position:fixed;inset:0;z-index:1500;background:#0005;display:grid;place-items:center;padding:16px}
+.card{background:#fff;border-radius:14px;width:min(580px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px #0004}
+.card h2{margin:0;padding:18px 20px 10px;font-size:20px}
+.cb{overflow-y:auto;padding:4px 20px 14px;display:grid;gap:14px}
+.cf{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.cf .sp{flex:1}
+.confirm{background:#fff3f2;border-radius:8px;padding:12px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.confirm span{flex:1 1 200px}
+.pick{position:fixed;inset:0;z-index:1800;background:#fff;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.pick .ph{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pick .ph span{flex:1;font-size:14px}
+#pmap{min-height:0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:22px;z-index:3000;font-size:14px;max-width:90vw}
+ol.steps{margin:0;padding-left:20px;font-size:14px;display:grid;gap:4px}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>山歩録 管理</h1>
+  <a href="./">公開ページを見る</a>
+  <button class="btn ghost" id="setBtn" hidden>接続設定</button>
+</header>
+<main>
+
+<section class="panel" id="setup" hidden>
+  <h2 class="s">GitHubと接続</h2>
+  <ol class="steps">
+    <li>GitHubの Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> で「Generate new token」</li>
+    <li>Repository access は「Only select repositories」でこのサイトのリポジトリだけを選ぶ</li>
+    <li>Permissions の <b>Contents</b> を「Read and write」にして作成し、表示されたトークンを下に貼る</li>
+  </ol>
+  <div class="fg" style="margin-top:14px">
+    <div class="two">
+      <div class="f"><label for="sOwner">GitHubのユーザー名</label><input id="sOwner" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+      <div class="f"><label for="sRepo">リポジトリ名</label><input id="sRepo" autocapitalize="off" spellcheck="false"></div>
+      <div class="f"><label for="sBranch">ブランチ</label><input id="sBranch" value="main" autocapitalize="off" spellcheck="false"></div>
+    </div>
+    <div class="f"><label for="sToken">トークン</label><input id="sToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><div class="hint">トークンはこの端末のブラウザの中だけに保存され、GitHub以外には送られません。他人に見せないでください。</div></div>
+    <div><button class="btn" id="sSave">保存して接続テスト</button> <button class="btn ghost" id="sForget">この端末から消す</button></div>
+  </div>
+</section>
+
+<section id="work" hidden>
+  <h2 class="s">写真・動画をまとめて追加</h2>
+  <div class="drop" id="drop" tabindex="0" role="button"><b>写真・動画を選ぶ</b>何枚でもまとめて選べます。撮影日ごとに山行へ自動で分け、位置情報から山名を推定します。</div>
+  <input id="files" type="file" accept="image/*,video/*" multiple hidden>
+  <div class="hint">写真は自動で縮小されます。GoProなどの動画はYouTubeに「限定公開」で上げて、URLを貼るのがおすすめです（動画ファイルを直接入れる場合は1本50MBまで）。</div>
+  <div class="opts">
+    <button type="button" class="btn ghost" id="addEmpty">＋ 写真なしで山行を追加</button>
+    <details id="optBox"><summary>写真の設定</summary>
+      <div class="two" style="margin-top:10px">
+        <div class="f"><label for="oSize">写真の大きさ（長い辺）</label><select id="oSize"><option value="1200">1200px（容量を節約）</option><option value="1600" selected>1600px（おすすめ）</option><option value="2048">2048px（高画質）</option></select></div>
+        <div class="f"><label for="oWm">透かし文字（空欄なら入れない）</label><input id="oWm" placeholder="例：@your_insta_id" maxlength="40"></div>
+      </div>
+      <div class="hint">透かしは写真の右下に小さく入ります（一覧用の小さい画像には入りません）。この設定はこの端末に保存されます。</div>
+    </details>
+  </div>
+  <div id="groups" class="fg" style="margin-top:14px"></div>
+</section>
+
+<section id="existing" hidden>
+  <h2 class="s">登録済みの記録</h2>
+  <label class="search" style="margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="山名・日付で検索" aria-label="検索"></label>
+  <div class="list" id="list"><div class="empty">読み込み中…</div></div>
+</section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="prog"><span id="prog"></span><div class="bar"><i id="barI"></i></div></div>
+  <button class="btn ghost" id="discard">取り消す</button>
+  <button class="btn" id="saveAll">GitHubに保存</button>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-labelledby="eTitle">
+  <form class="card" id="eForm" novalidate>
+    <h2 id="eTitle">記録を編集</h2>
+    <div class="cb">
+      <div class="f"><label for="eName">山名</label><input id="eName" list="presets" autocomplete="off"></div>
+      <div class="two">
+        <div class="f"><label for="eDate">日付</label><input id="eDate" type="date"></div>
+        <div class="f"><label for="eElev">標高（m）</label><input id="eElev" type="number" inputmode="numeric"></div>
+      </div>
+      <div class="f"><span>位置</span><div class="loc"><input id="eLat" type="number" step="any" placeholder="緯度" aria-label="緯度"><input id="eLng" type="number" step="any" placeholder="経度" aria-label="経度"><button type="button" class="btn ghost" id="ePick">地図で指定</button></div><div class="hint" id="ePref"></div></div>
+      <div class="f"><label for="eNote">メモ</label><textarea id="eNote"></textarea></div>
+      <div class="f"><label for="eYt">YouTube動画のURL（1行に1つ）</label><textarea id="eYt" placeholder="https://youtu.be/…" autocapitalize="off" spellcheck="false"></textarea></div>
+      <div class="f"><span>写真・動画</span><div class="chips" id="eChips"></div>
+        <button type="button" class="btn ghost" id="eAdd" style="margin-top:8px">＋ 写真・動画を追加</button><input id="eFiles" type="file" accept="image/*,video/*" multiple hidden></div>
+      <div class="confirm" id="eConfirm" hidden><span>この記録と写真・動画をすべて削除します。元に戻せません。</span><button type="button" class="btn danger" id="eYes">削除する</button><button type="button" class="btn ghost" id="eNo">やめる</button></div>
+    </div>
+    <div class="cf">
+      <button type="button" class="btn danger" id="eDel">削除</button>
+      <span class="sp"></span>
+      <button type="button" class="btn ghost" id="eCancel">キャンセル</button>
+      <button type="submit" class="btn" id="eSave">保存</button>
+    </div>
+  </form>
+</div>
+
+<div class="pick" id="pick" hidden>
+  <div class="ph"><span>地図をタップして山頂の位置を指定</span><button class="btn ghost" id="pCancel">やめる</button><button class="btn" id="pOk" disabled>この位置にする</button></div>
+  <div id="pmap"></div>
+</div>
+<datalist id="presets"></datalist>
+<div class="toast" id="toast" hidden></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/exifr-lite.js"></script>
+<script src="assets/common.js"></script>
+<script>
+{
+const Y=window.Yama,{esc,ymd,fmtD,keyOf,PRESET,PIN}=Y,$=id=>document.getElementById(id);
+const MAXV=50*1024*1024,LS='yama-gh';
+let cfg=null,gh=null,trips=[],groups=[],busy=false,loaded=false;
+
+let tt;function toast(s,ms=3500){const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
+const rid=(n=6)=>Math.random().toString(36).slice(2,2+n).padEnd(n,'0');
+fetch('data/japan.json').then(r=>r.json()).then(t=>{const fc=topojson.feature(t,t.objects.p);Y.setJapan(fc);japan=fc;renderGroups()}).catch(()=>{});
+let japan=null;
+function presetsList(){const names=[...new Set([...trips.map(t=>t.mountain),...PRESET.map(p=>p[0])])];$('presets').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('')}
+presetsList();
+
+/* ---------- 接続設定 ---------- */
+function loadCfg(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+function showSetup(on){$('setup').hidden=!on;$('work').hidden=on;$('existing').hidden=on;$('setBtn').hidden=on||!cfg}
+async function connect(c){
+  gh=Y.GitHub(c);await gh.test();cfg=c;
+  showSetup(false);await refresh();
+}
+async function refresh(){
+  try{trips=await gh.readTrips();loaded=true;presetsList();renderList();renderGroups()}
+  catch(e){$('list').innerHTML=`<div class="empty"><b>記録を読み込めませんでした</b>${esc(e.message)}</div>`}
+}
+$('sSave').onclick=async()=>{
+  const c={owner:$('sOwner').value.trim(),repo:$('sRepo').value.trim(),branch:$('sBranch').value.trim()||'main',token:$('sToken').value.trim()};
+  if(!c.owner||!c.repo||!c.token){toast('ユーザー名・リポジトリ名・トークンを入れてください');return}
+  $('sSave').disabled=true;
+  try{await connect(c);try{localStorage.setItem(LS,JSON.stringify(c))}catch(e){toast('この端末に設定を保存できませんでした（次回また入力が必要です）')}toast('接続できました')}
+  catch(e){toast('接続できませんでした：'+e.message,6000)}
+  $('sSave').disabled=false;
+};
+$('sForget').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}cfg=null;gh=null;$('sToken').value='';showSetup(true);toast('この端末から接続設定を消しました')};
+$('setBtn').onclick=()=>{if(cfg){$('sOwner').value=cfg.owner;$('sRepo').value=cfg.repo;$('sBranch').value=cfg.branch;$('sToken').value=cfg.token}showSetup(true);$('setBtn').hidden=true};
+
+/* ---------- まとめて取り込み ---------- */
+$('drop').onclick=()=>$('files').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click()}};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');importFiles(e.dataTransfer.files)};
+$('files').onchange=e=>{importFiles(e.target.files);e.target.value=''};
+
+const isImg=f=>f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name);
+const isVid=f=>f.type.startsWith('video/')||/\.(mp4|mov|m4v)$/i.test(f.name);
+async function readMeta(f){
+  const it={file:f,url:URL.createObjectURL(f),video:isVid(f),date:ymd(new Date(f.lastModified||Date.now())),lat:null,lng:null};
+  if(!it.video&&typeof exifr!=='undefined'){
+    try{const x=await exifr.parse(f,{tiff:true,exif:true,gps:true});
+      const d=x?.DateTimeOriginal||x?.CreateDate;if(d instanceof Date&&!isNaN(d))it.date=ymd(d);
+      if(x&&isFinite(x.latitude)&&isFinite(x.longitude)){it.lat=x.latitude;it.lng=x.longitude}
+    }catch(e){}
+  }
+  return it;
+}
+async function importFiles(fl){
+  if(busy)return;
+  const fs=[...fl].filter(f=>isImg(f)||isVid(f));
+  const big=fs.filter(f=>isVid(f)&&f.size>MAXV);
+  if(big.length)toast(`${big.length}本の動画が50MBを超えるため外しました。短く切り出してから追加してください`,6000);
+  const ok=fs.filter(f=>!big.includes(f));if(!ok.length)return;
+  busy=true;$('savebar').hidden=false;
+  const items=[];
+  for(let i=0;i<ok.length;i++){setProg(`写真を読み込み中 ${i+1} / ${ok.length}`,i/ok.length);items.push(await readMeta(ok[i]))}
+  // 既存のグループと同じ日付はそこに足す
+  for(const g of Y.groupByDay(items)){
+    const ex=groups.find(x=>x.date===g.date);
+    if(ex){ex.items.push(...g.items);if(ex.lat==null&&g.lat!=null){ex.lat=g.lat;ex.lng=g.lng;autoName(ex)}}
+    else{const ng={id:rid(),date:g.date,items:g.items,lat:g.lat,lng:g.lng,name:'',elev:'',note:'',auto:true};autoName(ng);groups.push(ng)}
+  }
+  groups.sort((a,b)=>b.date.localeCompare(a.date));
+  busy=false;renderGroups();
+}
+function autoName(g){
+  if(g.lat==null||g.name)return;
+  const m=Y.nearestMountain(g.lat,g.lng,trips);
+  if(m){g.name=m.name;g.elev=m.elev||'';g.lat=m.lat;g.lng=m.lng;g.guess=true}
+}
+const existingFor=g=>trips.find(t=>t.date===g.date&&keyOf(t.mountain)===keyOf(g.name));
+let rq=0;function renderGroups(){cancelAnimationFrame(rq);rq=requestAnimationFrame(renderGroupsNow)}
+function renderGroupsNow(){
+  const box=$('groups'),ae=document.activeElement,keep=ae&&box.contains(ae)&&ae.dataset.k?[ae.closest('.gcard').dataset.g,ae.dataset.k]:null;
+  if(!groups.length){box.innerHTML='';$('savebar').hidden=!busy;return}
+  box.innerHTML=groups.map(g=>{
+    const ex=g.name&&existingFor(g),noLoc=(g.lat==null||g.lng==null)&&!ex,pref=g.lat!=null&&g.lng!=null?Y.prefAt(g.lat,g.lng):'';
+    return `<div class="gcard${noLoc||!g.name?' warn':''}" data-g="${g.id}">
+      <div class="ghead"><b>${esc(fmtD(g.date))}</b><span class="tag">${g.items.length}件</span>${ex?'<span class="tag">登録済みの記録に追加</span>':''}${g.guess?'<span class="tag">山名は位置から推定</span>':''}${noLoc?'<span class="tag red">位置を指定してください</span>':''}${!g.name?'<span class="tag red">山名を入れてください</span>':''}<button class="x" data-act="drop" aria-label="この山行を外す">×</button></div>
+      <div class="two">
+        <div class="f"><label>山名</label><input data-k="name" list="presets" value="${esc(g.name)}" autocomplete="off" placeholder="例：槍ヶ岳"></div>
+        <div class="f"><label>日付</label><input data-k="date" type="date" value="${esc(g.date)}"></div>
+        <div class="f"><label>標高（m）</label><input data-k="elev" type="number" inputmode="numeric" value="${esc(g.elev)}"></div>
+      </div>
+      ${ex?'':`<div class="f"><span>位置</span><div class="loc"><input data-k="lat" type="number" step="any" placeholder="緯度" aria-label="緯度" value="${g.lat??''}"><input data-k="lng" type="number" step="any" placeholder="経度" aria-label="経度" value="${g.lng??''}"><button type="button" class="btn ghost" data-act="pick">地図で指定</button></div>${pref?`<div class="hint">${esc(pref)}</div>`:''}</div>`}
+      <div class="f"><label>メモ</label><textarea data-k="note" placeholder="ルート、天気、同行者など">${esc(g.note)}</textarea></div>
+      <div class="f"><label>YouTube動画のURL（1行に1つ・任意）</label><textarea data-k="yt" placeholder="https://youtu.be/…" autocapitalize="off" spellcheck="false">${esc(g.yt||'')}</textarea>${ytIds(g.yt).length?`<div class="hint">動画 ${ytIds(g.yt).length}本を登録します</div>`:(g.yt||'').trim()?'<div class="hint" style="color:var(--red)">YouTubeのURLとして読み取れません</div>':''}</div>
+      ${g.items.length?'':'<div class="hint">写真・動画なし</div>'}<div class="chips">${g.items.map((it,i)=>`<div class="chip">${it.video?`<video src="${it.url}#t=0.5" preload="metadata" muted playsinline></video><span class="v">動画</span>`:`<img src="${it.url}" alt="" onerror="this.remove()">`}<span>${esc(it.file.name)}</span><button type="button" data-act="rm" data-i="${i}" aria-label="外す">×</button></div>`).join('')}</div>
+    </div>`}).join('');
+  if(keep){const el=box.querySelector(`[data-g="${keep[0]}"] [data-k="${keep[1]}"]`);if(el)el.focus({preventScroll:true})}
+  const n=groups.reduce((a,g)=>a+g.items.length,0);
+  $('savebar').hidden=false;if(!busy)setProg(`${groups.length}件の山行・${n}件の写真/動画を保存待ち`,0);
+}
+function setProg(s,p){$('prog').textContent=s;$('barI').style.width=Math.round((p||0)*100)+'%'}
+$('groups').addEventListener('change',e=>{
+  const c=e.target.closest('.gcard'),k=e.target.dataset.k;if(!c||!k)return;
+  const g=groups.find(x=>x.id===c.dataset.g);let v=e.target.value;
+  if(k==='lat'||k==='lng'){g[k]=v===''?null:parseFloat(v);g.guess=false}
+  else if(k==='name'){g.name=v.trim();g.guess=false;const p=PRESET.find(x=>x[0]===g.name)||trips.find(t=>t.mountain===g.name&&t.lat!=null)&&(t=>[t.mountain,t.lat,t.lng,t.elev])(trips.find(t=>t.mountain===g.name&&t.lat!=null));if(p){g.lat=p[1];g.lng=p[2];if(!g.elev)g.elev=p[3]||''}}
+  else if(k==='date'){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const o=groups.find(x=>x!==g&&x.date===v);if(o){o.items.push(...g.items);if(!o.name)o.name=g.name;if(o.lat==null){o.lat=g.lat;o.lng=g.lng}groups=groups.filter(x=>x!==g);toast('同じ日付の山行にまとめました')}else g.date=v;groups.sort((a,b)=>b.date.localeCompare(a.date))}
+  else g[k]=v;
+  if(k!=='note')renderGroups();
+});
+$('groups').addEventListener('input',e=>{const c=e.target.closest('.gcard'),k=e.target.dataset.k;if(c&&(k==='note'||k==='yt'))groups.find(x=>x.id===c.dataset.g)[k]=e.target.value});
+$('groups').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const g=groups.find(x=>x.id===b.closest('.gcard').dataset.g);
+  if(b.dataset.act==='drop'){g.items.forEach(i=>URL.revokeObjectURL(i.url));groups=groups.filter(x=>x!==g);renderGroups()}
+  if(b.dataset.act==='rm'){const [it]=g.items.splice(+b.dataset.i,1);URL.revokeObjectURL(it.url);if(!g.items.length&&!g.manual&&!(g.yt||'').trim())groups=groups.filter(x=>x!==g);renderGroups()}
+  if(b.dataset.act==='pick')pickLoc(g.lat,g.lng,(la,ln)=>{g.lat=la;g.lng=ln;g.guess=false;renderGroups()});
+});
+$('discard').onclick=()=>{if(busy)return;groups.forEach(g=>g.items.forEach(i=>URL.revokeObjectURL(i.url)));groups=[];renderGroups()};
+
+/* ---------- 写真の設定 ---------- */
+const OPT='yama-opt';let opt={size:1600,wm:''};
+try{Object.assign(opt,JSON.parse(localStorage.getItem(OPT)||'{}'))}catch(e){}
+$('oSize').value=String(opt.size);$('oWm').value=opt.wm||'';
+const saveOpt=()=>{opt={size:+$('oSize').value||1600,wm:$('oWm').value.trim()};try{localStorage.setItem(OPT,JSON.stringify(opt))}catch(e){}};
+$('oSize').onchange=saveOpt;$('oWm').onchange=saveOpt;
+
+/* ---------- YouTube ---------- */
+function ytIds(text){const out=[];for(const l of String(text||'').split(/[\s,]+/)){const m=l.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/)||l.match(/^([A-Za-z0-9_-]{11})$/);if(m&&!out.includes(m[1]))out.push(m[1])}return out}
+$('addEmpty').onclick=()=>{groups.unshift({id:rid(),date:Y.today(),items:[],lat:null,lng:null,name:'',elev:'',note:'',yt:'',manual:true});renderGroups();document.querySelector('.gcard')?.scrollIntoView({block:'center'})};
+
+/* ---------- 画像の縮小とファイル化 ---------- */
+function loadImg(f){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('この画像は読み込めません（JPEGに変換してください）'));i.src=URL.createObjectURL(f)})}
+async function draw(f,max,q,wm){
+  let src;try{src=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){src=await loadImg(f)}
+  const w=src.width,h=src.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');
+  c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);
+  if(wm){const fs=Math.max(14,Math.round(Math.min(c.width,c.height)*.035)),m=Math.round(fs*.8);
+    x.font=`500 ${fs}px "Inter","Zen Kaku Gothic New",system-ui,sans-serif`;x.textAlign='right';x.textBaseline='bottom';
+    x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=fs*.3;x.fillStyle='rgba(255,255,255,.88)';x.fillText(wm,c.width-m,c.height-m)}
+  return new Promise(r=>c.toBlob(r,'image/jpeg',q));
+}
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+async function toFiles(it,tripId,date){
+  const base=`photos/${date.slice(0,4)}/${date}-${tripId}-${rid(5)}`;
+  if(it.video){const ext=(it.file.name.match(/\.(mp4|mov|m4v|webm)$/i)||['.mp4'])[0].toLowerCase();return {files:[{path:base+ext,base64:await b64(it.file)}],media:{type:'video',src:base+ext}}}
+  const full=await draw(it.file,opt.size||1600,.84,opt.wm),th=await draw(it.file,480,.8);
+  return {files:[{path:base+'.jpg',base64:await b64(full)},{path:base+'_t.jpg',base64:await b64(th)}],media:{type:'image',src:base+'.jpg',thumb:base+'_t.jpg'}};
+}
+const filesOf=m=>[m.src,m.thumb].filter(Boolean);
+async function prepare(items,tripId,date,errs,step){
+  const files=[],media=[];
+  for(const it of items){try{const r=await toFiles(it,tripId,date);files.push(...r.files);media.push(r.media)}catch(e){errs.push(`${it.file.name}：${e.message}`)}step&&step()}
+  return {files,media};
+}
+
+$('saveAll').onclick=async()=>{
+  if(busy||!gh)return;
+  const bad=groups.find(g=>!g.name||(!existingFor(g)&&(g.lat==null||g.lng==null)));
+  if(bad){toast('山名と位置が入っていない山行があります');document.querySelector(`[data-g="${bad.id}"]`)?.scrollIntoView({block:'center'});return}
+  busy=true;$('saveAll').disabled=$('discard').disabled=true;
+  const errs=[],total=groups.reduce((a,g)=>a+g.items.length,0);let done=0;
+  try{
+    setProg('GitHubから最新の記録を確認中…',0);
+    const latest=await gh.readTrips();
+    const all=[],next=latest.map(t=>({...t,media:[...(t.media||[])]}));
+    for(const g of groups){
+      let t=next.find(x=>x.date===g.date&&keyOf(x.mountain)===keyOf(g.name));
+      if(!t){t={id:'t'+g.date.replace(/-/g,'')+rid(4),mountain:g.name,date:g.date,lat:+(+g.lat).toFixed(5),lng:+(+g.lng).toFixed(5),pref:Y.prefAt(g.lat,g.lng),elev:g.elev===''?null:+g.elev,note:g.note.trim(),media:[],youtube:[]};next.push(t)}
+      else{if(g.note.trim())t.note=[t.note,g.note.trim()].filter(Boolean).join('\n');if(!t.elev&&g.elev!=='')t.elev=+g.elev}
+      t.youtube=[...new Set([...(t.youtube||[]),...ytIds(g.yt)])];
+      const r=await prepare(g.items,t.id,g.date,errs,()=>{done++;setProg(`写真を準備中 ${done} / ${total}`,done/total*.4)});
+      all.push(...r.files);t.media.push(...r.media);
+    }
+    next.sort((a,b)=>b.date.localeCompare(a.date));
+    const names=[...new Set(groups.map(g=>g.name))];
+    await gh.commit({files:all,trips:next,message:`記録を追加：${names.slice(0,3).join('・')}${names.length>3?' ほか':''}`,onProgress:(i,n)=>setProg(`GitHubに送信中 ${i} / ${n}`,.4+.6*(n?i/n:1))});
+    groups.forEach(g=>g.items.forEach(i=>URL.revokeObjectURL(i.url)));groups=[];trips=next;
+    presetsList();renderList();renderGroups();
+    toast(errs.length?`保存しました（${errs.length}件は追加できませんでした：${errs[0]}）`:'保存しました。公開ページへの反映まで1〜2分かかります',6000);
+  }catch(e){setProg('保存できませんでした',0);toast('保存できませんでした：'+e.message,6000)}
+  busy=false;$('saveAll').disabled=$('discard').disabled=false;
+};
+
+/* ---------- 登録済み一覧と編集 ---------- */
+let q='';
+$('q').oninput=e=>{q=e.target.value.trim().toLowerCase();renderList()};
+function renderList(){
+  if(!loaded)return;
+  const v=trips.filter(t=>!q||[t.mountain,t.pref,t.date,t.date.replace(/-/g,'/'),t.note].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+  $('list').innerHTML=v.length?v.map(t=>{const im=(t.media||[]).find(m=>m.type==='image');return `<button class="row" data-id="${esc(t.id)}"><span class="th">${im?`<img src="${esc(im.thumb||im.src)}" alt="" loading="lazy">`:PIN}</span><span class="rt"><b>${esc(t.mountain)}</b><small>${esc(fmtD(t.date))}${t.pref?' · '+esc(t.pref):''}</small></span><span class="rn">${(t.media||[]).length+(t.youtube||[]).length}件<br>編集</span></button>`}).join(''):`<div class="empty">${trips.length?'見つかりませんでした':'まだ記録がありません。上の「写真・動画を選ぶ」から追加しましょう。'}</div>`;
+}
+let ed=null,eKeep=[],eRemoved=[],eNew=[];
+$('list').onclick=e=>{const r=e.target.closest('[data-id]');if(r)openEdit(trips.find(t=>t.id===r.dataset.id))};
+function openEdit(t){
+  if(busy||!t)return;ed=t;eKeep=[...(t.media||[])];eRemoved=[];eNew=[];
+  $('eName').value=t.mountain;$('eDate').value=t.date;$('eElev').value=t.elev??'';$('eLat').value=t.lat??'';$('eLng').value=t.lng??'';$('eNote').value=t.note||'';
+  $('eYt').value=(t.youtube||[]).map(i=>'https://youtu.be/'+i).join('\n');$('ePref').textContent=t.pref||'';$('eConfirm').hidden=true;drawEChips();$('modal').hidden=false;
+}
+function drawEChips(){
+  $('eChips').innerHTML=eKeep.map((m,i)=>`<div class="chip">${m.type==='video'?`<video src="${esc(m.src)}#t=0.5" preload="metadata" muted></video><span class="v">動画</span>`:`<img src="${esc(m.thumb||m.src)}" alt="">`}<button type="button" data-k="${i}" aria-label="削除">×</button></div>`).join('')+
+  eNew.map((it,i)=>`<div class="chip">${it.video?`<video src="${it.url}#t=0.5" preload="metadata" muted></video><span class="v">動画</span>`:`<img src="${it.url}" alt="" onerror="this.remove()">`}<span>${esc(it.file.name)}</span><button type="button" data-n="${i}" aria-label="外す">×</button></div>`).join('');
+}
+$('eChips').onclick=e=>{const a=e.target.closest('[data-k]'),b=e.target.closest('[data-n]');if(a)eRemoved.push(eKeep.splice(+a.dataset.k,1)[0]);if(b)URL.revokeObjectURL(eNew.splice(+b.dataset.n,1)[0].url);drawEChips()};
+$('eAdd').onclick=()=>$('eFiles').click();
+$('eFiles').onchange=e=>{for(const f of e.target.files){if(!isImg(f)&&!isVid(f))continue;if(isVid(f)&&f.size>MAXV){toast(`${f.name} は50MBを超えています`);continue}eNew.push({file:f,url:URL.createObjectURL(f),video:isVid(f)})}e.target.value='';drawEChips()};
+$('ePick').onclick=()=>{$('modal').hidden=true;pickLoc(parseFloat($('eLat').value),parseFloat($('eLng').value),(la,ln)=>{$('eLat').value=la;$('eLng').value=ln;$('ePref').textContent=Y.prefAt(la,ln)},()=>{$('modal').hidden=false})};
+$('eName').onchange=()=>{const p=PRESET.find(x=>x[0]===$('eName').value.trim());if(p){$('eLat').value=p[1];$('eLng').value=p[2];if(!$('eElev').value)$('eElev').value=p[3];$('ePref').textContent=Y.prefAt(p[1],p[2])}};
+function closeEdit(){if(busy)return;eNew.forEach(i=>URL.revokeObjectURL(i.url));$('modal').hidden=true;ed=null}
+$('eCancel').onclick=closeEdit;$('modal').onclick=e=>{if(e.target===$('modal'))closeEdit()};
+$('eForm').onsubmit=async e=>{
+  e.preventDefault();if(busy||!ed)return;
+  const name=$('eName').value.trim(),date=$('eDate').value,lat=parseFloat($('eLat').value),lng=parseFloat($('eLng').value),elev=parseInt($('eElev').value,10);
+  if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!isFinite(lat)||!isFinite(lng)){toast('山名・日付・位置を入れてください');return}
+  busy=true;$('eSave').disabled=true;$('savebar').hidden=false;const errs=[];
+  try{
+    setProg('GitHubから最新の記録を確認中…',0);
+    const latest=await gh.readTrips(),t=latest.find(x=>x.id===ed.id);
+    if(!t)throw new Error('この記録は別の端末で削除されています');
+    let done=0;const r=await prepare(eNew,t.id,date,errs,()=>{done++;setProg(`写真を準備中 ${done} / ${eNew.length}`,done/eNew.length*.4)});
+    const rmSrc=new Set(eRemoved.map(m=>m.src));
+    Object.assign(t,{mountain:name,date,lat:+lat.toFixed(5),lng:+lng.toFixed(5),pref:Y.prefAt(lat,lng)||t.pref||'',elev:isFinite(elev)?elev:null,note:$('eNote').value.trim(),youtube:ytIds($('eYt').value),media:[...(t.media||[]).filter(m=>!rmSrc.has(m.src)),...r.media]});
+    latest.sort((a,b)=>b.date.localeCompare(a.date));
+    await gh.commit({files:r.files,remove:eRemoved.flatMap(filesOf),trips:latest,message:`記録を更新：${name} ${date}`,onProgress:(i,n)=>setProg(`GitHubに送信中 ${i} / ${n}`,.4+.6*(n?i/n:1))});
+    trips=latest;busy=false;$('eSave').disabled=false;closeEdit();renderList();renderGroups();
+    toast(errs.length?`保存しました（${errs.length}件は追加できませんでした）`:'保存しました。公開ページへの反映まで1〜2分かかります',5000);
+  }catch(err){busy=false;$('eSave').disabled=false;setProg('保存できませんでした',0);toast('保存できませんでした：'+err.message,6000)}
+};
+$('eDel').onclick=()=>{$('eConfirm').hidden=false;$('eConfirm').scrollIntoView({block:'nearest'})};
+$('eNo').onclick=()=>$('eConfirm').hidden=true;
+$('eYes').onclick=async()=>{
+  if(busy||!ed)return;busy=true;$('eYes').disabled=true;$('savebar').hidden=false;setProg('削除中…',.5);
+  try{
+    const latest=await gh.readTrips(),t=latest.find(x=>x.id===ed.id);
+    if(t)await gh.commit({remove:(t.media||[]).flatMap(filesOf),trips:latest.filter(x=>x!==t),message:`記録を削除：${t.mountain} ${t.date}`});
+    trips=latest.filter(x=>x.id!==ed.id);busy=false;$('eYes').disabled=false;closeEdit();renderList();renderGroups();toast('削除しました');
+  }catch(err){busy=false;$('eYes').disabled=false;setProg('削除できませんでした',0);toast('削除できませんでした：'+err.message,6000)}
+};
+
+/* ---------- 地図で位置を指定 ---------- */
+let pmap=null,pmk=null,pll=null,pDone=null,pClose=null;
+function pickLoc(lat,lng,done,onClose){
+  pDone=done;pClose=onClose||null;pll=null;$('pOk').disabled=true;$('pick').hidden=false;
+  if(!pmap){
+    pmap=L.map('pmap',{attributionControl:false,minZoom:4,maxZoom:14,zoomSnap:.25});
+    if(japan)L.geoJSON(japan,{interactive:false,style:{fillColor:'#e2e2e2',fillOpacity:1,color:'#fff',weight:1}}).addTo(pmap);
+    pmap.on('click',e=>{pll=e.latlng;$('pOk').disabled=false;const icon=L.divIcon({className:'pin',html:`<div>${PIN}</div>`,iconSize:[28,40],iconAnchor:[14,40]});if(pmk)pmk.setLatLng(pll);else pmk=L.marker(pll,{icon}).addTo(pmap)});
+  }
+  setTimeout(()=>{pmap.invalidateSize();if(isFinite(lat)&&isFinite(lng)&&lat!=null){pmap.setView([lat,lng],11);const icon=L.divIcon({className:'pin',html:`<div>${PIN}</div>`,iconSize:[28,40],iconAnchor:[14,40]});if(pmk)pmk.setLatLng([lat,lng]);else pmk=L.marker([lat,lng],{icon}).addTo(pmap)}else pmap.fitBounds([[30.8,129.5],[45.5,145.8]])},30);
+}
+function endPick(){$('pick').hidden=true;pClose&&pClose()}
+$('pCancel').onclick=endPick;
+$('pOk').onclick=()=>{if(pll)pDone(+pll.lat.toFixed(5),+pll.lng.toFixed(5));endPick()};
+
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('pick').hidden)endPick();else if(!$('modal').hidden)closeEdit()});
+addEventListener('beforeunload',e=>{if(groups.length||busy){e.preventDefault();e.returnValue=''}});
+
+/* ---------- 起動 ---------- */
+cfg=loadCfg();
+if(cfg){$('sOwner').value=cfg.owner;$('sRepo').value=cfg.repo;$('sBranch').value=cfg.branch;showSetup(false);connect(cfg).catch(e=>{showSetup(true);toast('接続できませんでした：'+e.message,6000)})}
+else{
+  const m=location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if(m){$('sOwner').value=m[1];const p=location.pathname.split('/').filter(Boolean)[0];$('sRepo').value=p&&!/\.html$/.test(p)?p:m[1]+'.github.io'}
+  showSetup(true);
+}
+}
+</script>
+</body>
+</html>
