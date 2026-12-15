@@ -80,7 +80,7 @@
     return {
       async test() { const r = await api(''); if (!r.permissions?.push) throw new Error('このトークンには書き込み権限がありません'); return r; },
       async readTrips() {
-        try { const t = await api(`/contents/data/trips.json?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { raw: true, headers: { Accept: 'application/vnd.github.raw+json' } }); return JSON.parse(t).trips || []; }
+        try { const t = await api(`/contents/trips.json?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { raw: true, headers: { Accept: 'application/vnd.github.raw+json' } }); return JSON.parse(t).trips || []; }
         catch (e) { if (e.status === 404) return []; throw e; }
       },
       // files: [{path, base64}] / remove: [path] / trips: 保存後の記録一覧
@@ -96,7 +96,7 @@
         }
         onProgress && onProgress(files.length, files.length);
         const json = JSON.stringify({ updated: new Date().toISOString(), trips }, null, 1);
-        tree.push({ path: 'data/trips.json', mode: '100644', type: 'blob', content: json });
+        tree.push({ path: 'trips.json', mode: '100644', type: 'blob', content: json });
         for (const p of remove) tree.push({ path: p, mode: '100644', type: 'blob', sha: null });
         const nt = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
         const nc = await api('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: nt.sha, parents: [head] }) });
