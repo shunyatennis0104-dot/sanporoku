@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:26:43.112Z",
+ "updated": "2026-12-15T11:29:17.905Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -61,11 +61,6 @@
     },
     {
      "type": "image",
-     "src": "photos/2026/2026-11-01-t202611014rj4-r1hop.jpg",
-     "thumb": "photos/2026/2026-11-01-t202611014rj4-r1hop_t.jpg"
-    },
-    {
-     "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-3s4k7.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-3s4k7_t.jpg"
     },
@@ -81,16 +76,6 @@
     },
     {
      "type": "image",
-     "src": "photos/2026/2026-11-01-t202611014rj4-hxzto.jpg",
-     "thumb": "photos/2026/2026-11-01-t202611014rj4-hxzto_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-11-01-t202611014rj4-5gb43.jpg",
-     "thumb": "photos/2026/2026-11-01-t202611014rj4-5gb43_t.jpg"
-    },
-    {
-     "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-igxd3.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-igxd3_t.jpg"
     },
@@ -98,11 +83,6 @@
      "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-4tjvu.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-4tjvu_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-11-01-t202611014rj4-a1shz.jpg",
-     "thumb": "photos/2026/2026-11-01-t202611014rj4-a1shz_t.jpg"
     },
     {
      "type": "image",
@@ -118,16 +98,6 @@
      "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-if3lg.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-if3lg_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-11-01-t202611014rj4-0cjj4.jpg",
-     "thumb": "photos/2026/2026-11-01-t202611014rj4-0cjj4_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-11-01-t202611014rj4-d1fio.jpg",
-     "thumb": "photos/2026/2026-11-01-t202611014rj4-d1fio_t.jpg"
     },
     {
      "type": "image",
