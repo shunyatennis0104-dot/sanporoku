@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:59:10.097Z",
+ "updated": "2026-12-15T12:02:46.648Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -250,29 +250,6 @@
      "type": "image",
      "src": "photos/2026/2026-12-15-t20261215iykx-wyiw9.jpg",
      "thumb": "photos/2026/2026-12-15-t20261215iykx-wyiw9_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
-  {
-   "id": "t20261215advd",
-   "mountain": "北岳",
-   "date": "2026-12-15",
-   "lat": 35.6744,
-   "lng": 138.2389,
-   "pref": "山梨県",
-   "elev": 3193,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215advd-tm44l.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215advd-tm44l_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215advd-oxw38.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215advd-oxw38_t.jpg"
     }
    ],
    "youtube": []
