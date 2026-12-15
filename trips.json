@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:36:58.100Z",
+ "updated": "2026-12-15T11:41:27.251Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -126,6 +126,49 @@
      "type": "image",
      "src": "photos/2026/2026-12-15-t20261215mdgj-xjdun.jpg",
      "thumb": "photos/2026/2026-12-15-t20261215mdgj-xjdun_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20261215g3j7",
+   "mountain": "塔ノ岳",
+   "date": "2026-12-15",
+   "lat": 35.45405,
+   "lng": 139.16329,
+   "pref": "神奈川県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-wpuss.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-wpuss_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-3o56i.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-3o56i_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-sft2o.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-sft2o_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-wy6ee.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-wy6ee_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-p2do4.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-p2do4_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-8cns6.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-8cns6_t.jpg"
     }
    ],
    "youtube": []
