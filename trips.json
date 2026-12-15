@@ -1,6 +1,44 @@
 {
- "updated": "2026-12-15T11:21:01.666Z",
+ "updated": "2026-12-15T11:26:43.112Z",
  "trips": [
+  {
+   "id": "t20261215hs6m",
+   "mountain": "金時山",
+   "date": "2026-12-15",
+   "lat": 35.28956,
+   "lng": 139.00497,
+   "pref": "神奈川県",
+   "elev": 1212,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215hs6m-o0at9.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215hs6m-o0at9_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215hs6m-5vnhj.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215hs6m-5vnhj_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215hs6m-1cs0m.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215hs6m-1cs0m_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215hs6m-n35fn.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215hs6m-n35fn_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215hs6m-x3zm7.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215hs6m-x3zm7_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
   {
    "id": "t202611014rj4",
    "mountain": "谷川岳",
