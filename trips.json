@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:45:25.079Z",
+ "updated": "2026-12-15T11:52:03.770Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -255,6 +255,29 @@
    "youtube": []
   },
   {
+   "id": "t20261215advd",
+   "mountain": "北岳",
+   "date": "2026-12-15",
+   "lat": 35.6744,
+   "lng": 138.2389,
+   "pref": "山梨県",
+   "elev": 3193,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215advd-tm44l.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215advd-tm44l_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215advd-oxw38.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215advd-oxw38_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
    "id": "t202611014rj4",
    "mountain": "谷川岳",
    "date": "2026-11-01",
@@ -361,6 +384,92 @@
      "type": "image",
      "src": "photos/2023/2023-07-15-t20230715lceg-n9dep.jpg",
      "thumb": "photos/2023/2023-07-15-t20230715lceg-n9dep_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20221009rf3r",
+   "mountain": "北岳",
+   "date": "2022-10-09",
+   "lat": 35.6744,
+   "lng": 138.2389,
+   "pref": "山梨県",
+   "elev": 3193,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-09-t20221009rf3r-1rve2.jpg",
+     "thumb": "photos/2022/2022-10-09-t20221009rf3r-1rve2_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-09-t20221009rf3r-jvtr4.jpg",
+     "thumb": "photos/2022/2022-10-09-t20221009rf3r-jvtr4_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-09-t20221009rf3r-q43qu.jpg",
+     "thumb": "photos/2022/2022-10-09-t20221009rf3r-q43qu_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-09-t20221009rf3r-ajmjc.jpg",
+     "thumb": "photos/2022/2022-10-09-t20221009rf3r-ajmjc_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-09-t20221009rf3r-yqcq5.jpg",
+     "thumb": "photos/2022/2022-10-09-t20221009rf3r-yqcq5_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-09-t20221009rf3r-50ahb.jpg",
+     "thumb": "photos/2022/2022-10-09-t20221009rf3r-50ahb_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-09-t20221009rf3r-mosqo.jpg",
+     "thumb": "photos/2022/2022-10-09-t20221009rf3r-mosqo_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20221008luuk",
+   "mountain": "北岳",
+   "date": "2022-10-08",
+   "lat": 35.6744,
+   "lng": 138.2389,
+   "pref": "山梨県",
+   "elev": 3193,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-08-t20221008luuk-s95gj.jpg",
+     "thumb": "photos/2022/2022-10-08-t20221008luuk-s95gj_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-08-t20221008luuk-ell6a.jpg",
+     "thumb": "photos/2022/2022-10-08-t20221008luuk-ell6a_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-08-t20221008luuk-exyx9.jpg",
+     "thumb": "photos/2022/2022-10-08-t20221008luuk-exyx9_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-08-t20221008luuk-6rvcx.jpg",
+     "thumb": "photos/2022/2022-10-08-t20221008luuk-6rvcx_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-10-08-t20221008luuk-ommf1.jpg",
+     "thumb": "photos/2022/2022-10-08-t20221008luuk-ommf1_t.jpg"
     }
    ],
    "youtube": []
