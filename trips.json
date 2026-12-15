@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:02:46.648Z",
+ "updated": "2026-12-15T12:04:35.887Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -318,6 +318,74 @@
      "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-jphf5.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-jphf5_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20250524097d",
+   "mountain": "塔ノ岳",
+   "date": "2025-05-24",
+   "lat": 35.45405,
+   "lng": 139.16329,
+   "pref": "神奈川県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-txe0s.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-txe0s_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-ex6gz.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-ex6gz_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-vr6cz.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-vr6cz_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-i2ati.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-i2ati_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-lcfql.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-lcfql_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-z9ah8.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-z9ah8_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-ma141.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-ma141_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-z0qbi.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-z0qbi_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-09fje.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-09fje_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-r2yyo.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-r2yyo_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-05-24-t20250524097d-8k8gy.jpg",
+     "thumb": "photos/2025/2025-05-24-t20250524097d-8k8gy_t.jpg"
     }
    ],
    "youtube": []
