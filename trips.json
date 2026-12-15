@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:52:03.770Z",
+ "updated": "2026-12-15T11:57:40.268Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -470,6 +470,59 @@
      "type": "image",
      "src": "photos/2022/2022-10-08-t20221008luuk-ommf1.jpg",
      "thumb": "photos/2022/2022-10-08-t20221008luuk-ommf1_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20210905o6in",
+   "mountain": "富士山",
+   "date": "2021-09-05",
+   "lat": 35.3606,
+   "lng": 138.7274,
+   "pref": "静岡県",
+   "elev": 3776,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-5s95v.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-5s95v_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-wrppe.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-wrppe_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-wgbtr.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-wgbtr_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-pldnq.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-pldnq_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-x32f3.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-x32f3_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-g8nls.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-g8nls_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-o6lpn.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-o6lpn_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2021/2021-09-05-t20210905o6in-8ij6x.jpg",
+     "thumb": "photos/2021/2021-09-05-t20210905o6in-8ij6x_t.jpg"
     }
    ],
    "youtube": []
