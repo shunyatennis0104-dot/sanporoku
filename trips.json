@@ -1,69 +1,6 @@
 {
- "updated": "2026-12-17T12:11:58.333Z",
+ "updated": "2026-12-17T12:13:41.007Z",
  "trips": [
-  {
-   "id": "t20261215vnb5",
-   "mountain": "富士山",
-   "date": "2026-12-15",
-   "lat": 35.3606,
-   "lng": 138.7274,
-   "pref": "静岡県",
-   "elev": 3776,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-j5w46.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-j5w46_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-hcpxa.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-hcpxa_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-wva8k.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-wva8k_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-cycj2.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-cycj2_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-pe6o4.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-pe6o4_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-y5pfj.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-y5pfj_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-bq01x.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-bq01x_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-ret9n.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-ret9n_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-rjs80.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-rjs80_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215vnb5-u8prq.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215vnb5-u8prq_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
   {
    "id": "t20261215iykx",
    "mountain": "宝登山",
@@ -952,6 +889,69 @@
      "type": "image",
      "src": "photos/2024/2024-03-24-t20240324hq1z-xfikp.jpg",
      "thumb": "photos/2024/2024-03-24-t20240324hq1z-xfikp_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20261215vnb5",
+   "mountain": "富士山",
+   "date": "2023-08-20",
+   "lat": 35.3606,
+   "lng": 138.7274,
+   "pref": "静岡県",
+   "elev": 3776,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-j5w46.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-j5w46_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-hcpxa.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-hcpxa_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-wva8k.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-wva8k_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-cycj2.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-cycj2_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-pe6o4.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-pe6o4_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-y5pfj.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-y5pfj_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-bq01x.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-bq01x_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-ret9n.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-ret9n_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-rjs80.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-rjs80_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215vnb5-u8prq.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215vnb5-u8prq_t.jpg"
     }
    ],
    "youtube": []
