@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:45:53.829Z",
+ "updated": "2026-12-17T11:04:54.126Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -448,33 +448,13 @@
    "media": [
     {
      "type": "image",
-     "src": "photos/2025/2025-06-07-t20250607eeg3-mzkft.jpg",
-     "thumb": "photos/2025/2025-06-07-t20250607eeg3-mzkft_t.jpg"
+     "src": "photos/2025/2025-06-07-t20250607eeg3-kawai.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-kawai_t.jpg"
     },
     {
      "type": "image",
      "src": "photos/2025/2025-06-07-t20250607eeg3-eta9a.jpg",
      "thumb": "photos/2025/2025-06-07-t20250607eeg3-eta9a_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-07-t20250607eeg3-7mjnk.jpg",
-     "thumb": "photos/2025/2025-06-07-t20250607eeg3-7mjnk_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-07-t20250607eeg3-x9tup.jpg",
-     "thumb": "photos/2025/2025-06-07-t20250607eeg3-x9tup_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-07-t20250607eeg3-0agg7.jpg",
-     "thumb": "photos/2025/2025-06-07-t20250607eeg3-0agg7_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2025/2025-06-07-t20250607eeg3-kawai.jpg",
-     "thumb": "photos/2025/2025-06-07-t20250607eeg3-kawai_t.jpg"
     },
     {
      "type": "image",
@@ -485,6 +465,16 @@
      "type": "image",
      "src": "photos/2025/2025-06-07-t20250607eeg3-ypfj4.jpg",
      "thumb": "photos/2025/2025-06-07-t20250607eeg3-ypfj4_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-mzkft.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-mzkft_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2025/2025-06-07-t20250607eeg3-x9tup.jpg",
+     "thumb": "photos/2025/2025-06-07-t20250607eeg3-x9tup_t.jpg"
     }
    ],
    "youtube": []
