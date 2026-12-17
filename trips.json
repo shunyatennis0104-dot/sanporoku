@@ -1,44 +1,6 @@
 {
- "updated": "2026-12-17T11:54:36.816Z",
+ "updated": "2026-12-17T12:10:47.444Z",
  "trips": [
-  {
-   "id": "t202612153p8d",
-   "mountain": "金峰山",
-   "date": "2026-12-15",
-   "lat": 35.8714,
-   "lng": 138.625,
-   "pref": "山梨県",
-   "elev": 2599,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t202612153p8d-f88pa.jpg",
-     "thumb": "photos/2026/2026-12-15-t202612153p8d-f88pa_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t202612153p8d-schfn.jpg",
-     "thumb": "photos/2026/2026-12-15-t202612153p8d-schfn_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t202612153p8d-8k3bs.jpg",
-     "thumb": "photos/2026/2026-12-15-t202612153p8d-8k3bs_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t202612153p8d-47g84.jpg",
-     "thumb": "photos/2026/2026-12-15-t202612153p8d-47g84_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t202612153p8d-5e2n7.jpg",
-     "thumb": "photos/2026/2026-12-15-t202612153p8d-5e2n7_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
   {
    "id": "t20261215g3j7",
    "mountain": "塔ノ岳",
@@ -1203,6 +1165,44 @@
      "type": "image",
      "src": "photos/2022/2022-09-03-t20220903lox8-zfgvh.jpg",
      "thumb": "photos/2022/2022-09-03-t20220903lox8-zfgvh_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t202612153p8d",
+   "mountain": "金峰山",
+   "date": "2022-06-26",
+   "lat": 35.8714,
+   "lng": 138.625,
+   "pref": "山梨県",
+   "elev": 2599,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-f88pa.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-f88pa_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-schfn.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-schfn_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-8k3bs.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-8k3bs_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-47g84.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-47g84_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t202612153p8d-5e2n7.jpg",
+     "thumb": "photos/2026/2026-12-15-t202612153p8d-5e2n7_t.jpg"
     }
    ],
    "youtube": []
