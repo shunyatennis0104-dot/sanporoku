@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:08:46.286Z",
+ "updated": "2026-12-17T10:13:38.001Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -710,6 +710,29 @@
      "type": "image",
      "src": "photos/2022/2022-10-08-t20221008luuk-ommf1.jpg",
      "thumb": "photos/2022/2022-10-08-t20221008luuk-ommf1_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20220903lox8",
+   "mountain": "川苔山",
+   "date": "2022-09-03",
+   "lat": 35.85419,
+   "lng": 139.09412,
+   "pref": "東京都",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2022/2022-09-03-t20220903lox8-6jcqh.jpg",
+     "thumb": "photos/2022/2022-09-03-t20220903lox8-6jcqh_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2022/2022-09-03-t20220903lox8-zfgvh.jpg",
+     "thumb": "photos/2022/2022-09-03-t20220903lox8-zfgvh_t.jpg"
     }
    ],
    "youtube": []
