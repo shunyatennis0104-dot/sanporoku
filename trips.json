@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:07:10.520Z",
+ "updated": "2026-12-17T11:10:45.037Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -576,6 +576,44 @@
      "type": "image",
      "src": "photos/2024/2024-06-08-t20240608ain8-4gwct.jpg",
      "thumb": "photos/2024/2024-06-08-t20240608ain8-4gwct_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20240324hq1z",
+   "mountain": "仏果山",
+   "date": "2024-03-24",
+   "lat": 35.5172,
+   "lng": 139.2611,
+   "pref": "神奈川県",
+   "elev": 747,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2024/2024-03-24-t20240324hq1z-6yvij.jpg",
+     "thumb": "photos/2024/2024-03-24-t20240324hq1z-6yvij_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-03-24-t20240324hq1z-kroft.jpg",
+     "thumb": "photos/2024/2024-03-24-t20240324hq1z-kroft_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-03-24-t20240324hq1z-q9x7j.jpg",
+     "thumb": "photos/2024/2024-03-24-t20240324hq1z-q9x7j_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-03-24-t20240324hq1z-emoaf.jpg",
+     "thumb": "photos/2024/2024-03-24-t20240324hq1z-emoaf_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-03-24-t20240324hq1z-xfikp.jpg",
+     "thumb": "photos/2024/2024-03-24-t20240324hq1z-xfikp_t.jpg"
     }
    ],
    "youtube": []
