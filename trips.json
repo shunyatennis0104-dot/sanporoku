@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:29:28.924Z",
+ "updated": "2026-12-17T11:53:52.966Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -351,6 +351,229 @@
      "type": "image",
      "src": "photos/2026/2026-10-31-t20261031zr1c-6ol5z.jpg",
      "thumb": "photos/2026/2026-10-31-t20261031zr1c-6ol5z_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20260822gdn8",
+   "mountain": "立山（雄山）",
+   "date": "2026-08-22",
+   "lat": 36.5755,
+   "lng": 137.619,
+   "pref": "富山県",
+   "elev": 3003,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-13h5q.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-13h5q_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-z1lwi.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-z1lwi_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-iv3ul.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-iv3ul_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-lmwj2.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-lmwj2_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-6fj5c.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-6fj5c_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-53ao7.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-53ao7_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-fhmd6.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-fhmd6_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-re6rz.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-re6rz_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-um5rw.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-um5rw_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-zcgr6.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-zcgr6_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-f8w6z.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-f8w6z_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-e08rs.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-e08rs_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-6mv1r.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-6mv1r_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-0devz.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-0devz_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-b8p8w.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-b8p8w_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-cf4su.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-cf4su_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-lgb74.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-lgb74_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-gifdw.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-gifdw_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-xokgn.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-xokgn_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-mfwne.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-mfwne_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-u40l9.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-u40l9_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-kgytl.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-kgytl_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-fjzmr.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-fjzmr_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-h83ie.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-h83ie_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-1jtzb.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-1jtzb_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-h0gb2.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-h0gb2_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-xnfl3.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-xnfl3_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-lpw0p.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-lpw0p_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-17i4x.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-17i4x_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-ijajx.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-ijajx_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-qm9xt.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-qm9xt_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-9gvgt.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-9gvgt_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-2nhf9.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-2nhf9_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-jo72x.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-jo72x_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-9io1r.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-9io1r_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-z4mn5.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-z4mn5_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-7z3yo.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-7z3yo_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-ows2x.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-ows2x_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-hishi.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-hishi_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-9tvi4.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-9tvi4_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-murfj.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-murfj_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-08-22-t20260822gdn8-f54yl.jpg",
+     "thumb": "photos/2026/2026-08-22-t20260822gdn8-f54yl_t.jpg"
     }
    ],
    "youtube": []
