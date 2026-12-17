@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-17T12:13:41.007Z",
+ "updated": "2026-12-17T12:15:19.944Z",
  "trips": [
-  {
-   "id": "t20261215iykx",
-   "mountain": "宝登山",
-   "date": "2026-12-15",
-   "lat": 36.09306,
-   "lng": 139.09167,
-   "pref": "埼玉県",
-   "elev": 497,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215iykx-wyiw9.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215iykx-wyiw9_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
   {
    "id": "t20261215mdgj",
    "mountain": "天狗岳",
@@ -1160,6 +1142,24 @@
      "type": "image",
      "src": "photos/2026/2026-12-15-t202612153p8d-5e2n7.jpg",
      "thumb": "photos/2026/2026-12-15-t202612153p8d-5e2n7_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20261215iykx",
+   "mountain": "宝登山",
+   "date": "2022-02-05",
+   "lat": 36.09306,
+   "lng": 139.09167,
+   "pref": "埼玉県",
+   "elev": 497,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215iykx-wyiw9.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215iykx-wyiw9_t.jpg"
     }
    ],
    "youtube": []
