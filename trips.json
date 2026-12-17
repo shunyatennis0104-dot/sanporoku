@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:13:38.001Z",
+ "updated": "2026-12-17T10:18:54.113Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -563,6 +563,44 @@
      "type": "image",
      "src": "photos/2025/2025-05-24-t20250524097d-8k8gy.jpg",
      "thumb": "photos/2025/2025-05-24-t20250524097d-8k8gy_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20240608ain8",
+   "mountain": "大山（丹沢）",
+   "date": "2024-06-08",
+   "lat": 35.4406,
+   "lng": 139.2311,
+   "pref": "神奈川県",
+   "elev": 1252,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2024/2024-06-08-t20240608ain8-lf5ks.jpg",
+     "thumb": "photos/2024/2024-06-08-t20240608ain8-lf5ks_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-06-08-t20240608ain8-2peu4.jpg",
+     "thumb": "photos/2024/2024-06-08-t20240608ain8-2peu4_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-06-08-t20240608ain8-kjmuk.jpg",
+     "thumb": "photos/2024/2024-06-08-t20240608ain8-kjmuk_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-06-08-t20240608ain8-uw7jp.jpg",
+     "thumb": "photos/2024/2024-06-08-t20240608ain8-uw7jp_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2024/2024-06-08-t20240608ain8-4gwct.jpg",
+     "thumb": "photos/2024/2024-06-08-t20240608ain8-4gwct_t.jpg"
     }
    ],
    "youtube": []
