@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:39:21.255Z",
+ "updated": "2026-12-17T10:45:53.829Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -700,44 +700,6 @@
      "type": "image",
      "src": "photos/2022/2022-10-09-t20221009rf3r-mosqo.jpg",
      "thumb": "photos/2022/2022-10-09-t20221009rf3r-mosqo_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
-  {
-   "id": "t20221008luuk",
-   "mountain": "北岳",
-   "date": "2022-10-08",
-   "lat": 35.6744,
-   "lng": 138.2389,
-   "pref": "山梨県",
-   "elev": 3193,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2022/2022-10-08-t20221008luuk-s95gj.jpg",
-     "thumb": "photos/2022/2022-10-08-t20221008luuk-s95gj_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2022/2022-10-08-t20221008luuk-ell6a.jpg",
-     "thumb": "photos/2022/2022-10-08-t20221008luuk-ell6a_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2022/2022-10-08-t20221008luuk-exyx9.jpg",
-     "thumb": "photos/2022/2022-10-08-t20221008luuk-exyx9_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2022/2022-10-08-t20221008luuk-6rvcx.jpg",
-     "thumb": "photos/2022/2022-10-08-t20221008luuk-6rvcx_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2022/2022-10-08-t20221008luuk-ommf1.jpg",
-     "thumb": "photos/2022/2022-10-08-t20221008luuk-ommf1_t.jpg"
     }
    ],
    "youtube": []
