@@ -1,59 +1,6 @@
 {
- "updated": "2026-12-17T12:55:47.845Z",
+ "updated": "2026-12-17T12:58:06.833Z",
  "trips": [
-  {
-   "id": "t20261215mdgj",
-   "mountain": "天狗岳",
-   "date": "2026-12-11",
-   "lat": 35.28956,
-   "lng": 139.00497,
-   "pref": "神奈川県",
-   "elev": null,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-kdr72.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-kdr72_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-2rwn5.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-2rwn5_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-hltq0.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-hltq0_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-7wslq.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-7wslq_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-alrtr.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-alrtr_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-d9gvn.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-d9gvn_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-xjdun.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-xjdun_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215mdgj-ygple.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215mdgj-ygple_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
   {
    "id": "t202611014rj4",
    "mountain": "谷川岳",
@@ -1435,6 +1382,59 @@
      "type": "image",
      "src": "photos/2026/2026-12-15-t20261215g3j7-8cns6.jpg",
      "thumb": "photos/2026/2026-12-15-t20261215g3j7-8cns6_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20261215mdgj",
+   "mountain": "天狗岳",
+   "date": "2020-10-29",
+   "lat": 35.28956,
+   "lng": 139.00497,
+   "pref": "神奈川県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-kdr72.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-kdr72_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-2rwn5.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-2rwn5_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-hltq0.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-hltq0_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-7wslq.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-7wslq_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-alrtr.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-alrtr_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-d9gvn.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-d9gvn_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-xjdun.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-xjdun_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215mdgj-ygple.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215mdgj-ygple_t.jpg"
     }
    ],
    "youtube": []
