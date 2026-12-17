@@ -1,49 +1,6 @@
 {
- "updated": "2026-12-17T12:10:47.444Z",
+ "updated": "2026-12-17T12:11:58.333Z",
  "trips": [
-  {
-   "id": "t20261215g3j7",
-   "mountain": "塔ノ岳",
-   "date": "2026-12-15",
-   "lat": 35.45405,
-   "lng": 139.16329,
-   "pref": "神奈川県",
-   "elev": null,
-   "note": "",
-   "media": [
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215g3j7-wpuss.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215g3j7-wpuss_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215g3j7-3o56i.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215g3j7-3o56i_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215g3j7-sft2o.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215g3j7-sft2o_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215g3j7-wy6ee.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215g3j7-wy6ee_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215g3j7-p2do4.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215g3j7-p2do4_t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "photos/2026/2026-12-15-t20261215g3j7-8cns6.jpg",
-     "thumb": "photos/2026/2026-12-15-t20261215g3j7-8cns6_t.jpg"
-    }
-   ],
-   "youtube": []
-  },
   {
    "id": "t20261215vnb5",
    "mountain": "富士山",
@@ -1274,6 +1231,49 @@
      "type": "image",
      "src": "photos/2021/2021-09-05-t20210905o6in-8ij6x.jpg",
      "thumb": "photos/2021/2021-09-05-t20210905o6in-8ij6x_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20261215g3j7",
+   "mountain": "塔ノ岳",
+   "date": "2021-06-05",
+   "lat": 35.45405,
+   "lng": 139.16329,
+   "pref": "神奈川県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-wpuss.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-wpuss_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-3o56i.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-3o56i_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-sft2o.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-sft2o_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-wy6ee.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-wy6ee_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-p2do4.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-p2do4_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-15-t20261215g3j7-8cns6.jpg",
+     "thumb": "photos/2026/2026-12-15-t20261215g3j7-8cns6_t.jpg"
     }
    ],
    "youtube": []
