@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T23:43:16.820Z",
+ "updated": "2026-12-17T09:54:47.535Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -318,6 +318,39 @@
      "type": "image",
      "src": "photos/2026/2026-11-01-t202611014rj4-jphf5.jpg",
      "thumb": "photos/2026/2026-11-01-t202611014rj4-jphf5_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20261031zr1c",
+   "mountain": "日光白根山",
+   "date": "2026-10-31",
+   "lat": 36.7986,
+   "lng": 139.37621,
+   "pref": "群馬県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-31-t20261031zr1c-m9wq3.jpg",
+     "thumb": "photos/2026/2026-10-31-t20261031zr1c-m9wq3_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-31-t20261031zr1c-pxzod.jpg",
+     "thumb": "photos/2026/2026-10-31-t20261031zr1c-pxzod_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-31-t20261031zr1c-s5luc.jpg",
+     "thumb": "photos/2026/2026-10-31-t20261031zr1c-s5luc_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-31-t20261031zr1c-6ol5z.jpg",
+     "thumb": "photos/2026/2026-10-31-t20261031zr1c-6ol5z_t.jpg"
     }
    ],
    "youtube": []
