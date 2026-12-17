@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:28:27.082Z",
+ "updated": "2026-12-17T12:42:02.698Z",
  "trips": [
   {
    "id": "t20261215mdgj",
@@ -151,6 +151,54 @@
      "type": "image",
      "src": "photos/2026/2026-10-31-t20261031zr1c-6ol5z.jpg",
      "thumb": "photos/2026/2026-10-31-t20261031zr1c-6ol5z_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t202610120nq0",
+   "mountain": "太郎山",
+   "date": "2026-10-12",
+   "lat": 36.7986,
+   "lng": 139.37621,
+   "pref": "群馬県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-12-t202610120nq0-91u8o.jpg",
+     "thumb": "photos/2026/2026-10-12-t202610120nq0-91u8o_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-12-t202610120nq0-vjgva.jpg",
+     "thumb": "photos/2026/2026-10-12-t202610120nq0-vjgva_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-12-t202610120nq0-ao51w.jpg",
+     "thumb": "photos/2026/2026-10-12-t202610120nq0-ao51w_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-12-t202610120nq0-m0phu.jpg",
+     "thumb": "photos/2026/2026-10-12-t202610120nq0-m0phu_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-12-t202610120nq0-bvnns.jpg",
+     "thumb": "photos/2026/2026-10-12-t202610120nq0-bvnns_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-12-t202610120nq0-zq2zj.jpg",
+     "thumb": "photos/2026/2026-10-12-t202610120nq0-zq2zj_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-10-12-t202610120nq0-2a3mp.jpg",
+     "thumb": "photos/2026/2026-10-12-t202610120nq0-2a3mp_t.jpg"
     }
    ],
    "youtube": []
