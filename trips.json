@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:10:45.037Z",
+ "updated": "2026-12-17T11:17:44.325Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -351,6 +351,84 @@
      "type": "image",
      "src": "photos/2026/2026-10-31-t20261031zr1c-6ol5z.jpg",
      "thumb": "photos/2026/2026-10-31-t20261031zr1c-6ol5z_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t20260426upwt",
+   "mountain": "那須岳",
+   "date": "2026-04-26",
+   "lat": 37.1222,
+   "lng": 139.9631,
+   "pref": "栃木県",
+   "elev": 1915,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-izkmo.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-izkmo_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-bnyws.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-bnyws_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-f893f.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-f893f_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-dygum.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-dygum_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-zttfu.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-zttfu_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-f7ios.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-f7ios_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-tc5mn.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-tc5mn_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-kv850.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-kv850_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-k2rlw.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-k2rlw_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-d9xmy.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-d9xmy_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-vlfv7.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-vlfv7_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-kx991.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-kx991_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-04-26-t20260426upwt-e0syg.jpg",
+     "thumb": "photos/2026/2026-04-26-t20260426upwt-e0syg_t.jpg"
     }
    ],
    "youtube": []
