@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:55:42.617Z",
+ "updated": "2026-12-17T10:08:46.286Z",
  "trips": [
   {
    "id": "t20261215hs6m",
@@ -563,6 +563,24 @@
      "type": "image",
      "src": "photos/2025/2025-05-24-t20250524097d-8k8gy.jpg",
      "thumb": "photos/2025/2025-05-24-t20250524097d-8k8gy_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t202308068ey7",
+   "mountain": "御岳山",
+   "date": "2023-08-06",
+   "lat": 35.7829,
+   "lng": 139.1495,
+   "pref": "東京都",
+   "elev": 929,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2023/2023-08-06-t202308068ey7-qyz00.jpg",
+     "thumb": "photos/2023/2023-08-06-t202308068ey7-qyz00_t.jpg"
     }
    ],
    "youtube": []
