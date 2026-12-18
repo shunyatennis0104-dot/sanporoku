@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:07:48.715Z",
+ "updated": "2026-12-18T16:13:42.244Z",
  "trips": [
   {
    "id": "t202611014rj4",
@@ -364,6 +364,69 @@
      "type": "image",
      "src": "photos/2026/2026-08-22-t20260822gdn8-f54yl.jpg",
      "thumb": "photos/2026/2026-08-22-t20260822gdn8-f54yl_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
+  {
+   "id": "t202607278sfm",
+   "mountain": "屋久島",
+   "date": "2026-07-27",
+   "lat": 30.3608,
+   "lng": 130.5318,
+   "pref": "鹿児島県",
+   "elev": 1300,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-7voz3.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-7voz3_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-nmlew.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-nmlew_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-olelu.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-olelu_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-hdo44.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-hdo44_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-zuas9.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-zuas9_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-aqo2r.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-aqo2r_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-7b5jf.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-7b5jf_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-ep0lk.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-ep0lk_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-4suqe.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-4suqe_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-07-27-t202607278sfm-45ych.jpg",
+     "thumb": "photos/2026/2026-07-27-t202607278sfm-45ych_t.jpg"
     }
    ],
    "youtube": []
