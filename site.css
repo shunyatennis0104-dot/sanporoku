@@ -140,3 +140,8 @@ img{display:block;max-width:100%}
 .ytw iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:600px){.sl{padding:0}}
 @media (prefers-reduced-motion:reduce){.lbs{scroll-behavior:auto}}
+
+/* 山のページ：日付の見出しをなくしたので、山行の区切りは余白と細い線で */
+.trip{padding-top:clamp(24px,4vw,40px)}
+.trip+.trip{margin-top:clamp(20px,3vw,32px);border-top:1px solid var(--line)}
+.trip p{margin-top:0;margin-bottom:4px}

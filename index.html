@@ -32,7 +32,6 @@
   <section class="mapsec">
     <div class="mapbox" id="mapbox">
       <div id="map" aria-label="登った山の地図"></div>
-      <p class="mhint" id="mHint">ピンを押すと写真が見られます　ピンチで拡大</p>
     </div>
   </section>
   <div class="wrap">
@@ -91,7 +90,35 @@ const touch=matchMedia('(hover:none)').matches;
 // 1本指（マウス）で移動、2本指（ピンチ）で拡大縮小。通常のスクロールはページに渡す
 const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:13,zoomSnap:.1,zoomDelta:.5,scrollWheelZoom:false,dragging:true,touchZoom:true,bounceAtZoomLimits:false});
 const mc=map.getContainer(),clampZ=z=>Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),z));
-mc.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();map.setZoomAround(map.mouseEventToContainerPoint(e),clampZ(map.getZoom()-e.deltaY*.012),{animate:false})},{passive:false});
+// PC：ホイールで拡大・縮小。日本全体まで縮小したら、それ以上はページのスクロールになる
+let wz=0,wp=null,wr=0;
+mc.addEventListener('wheel',e=>{
+  const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
+  const pinch=e.ctrlKey;                                         // トラックパッドのピンチ
+  if(!pinch){
+    if(touch)return;                                             // スマホ・タブレットはピンチのみ
+    if(mc.getBoundingClientRect().top<-mc.clientHeight/2)return; // 地図が半分以上隠れているときはページをスクロール
+    if(dy>0&&map.getZoom()<=map.getMinZoom()+.01)return;         // 日本全体まで戻ったらページをスクロール
+  }
+  e.preventDefault();
+  wz+=-dy*(pinch?.012:.0045);wp=map.mouseEventToContainerPoint(e);
+  if(!wr)wr=requestAnimationFrame(()=>{map.setZoomAround(wp,clampZ(map.getZoom()+wz),{animate:false});wz=0;wr=0});
+},{passive:false});
+// スマホ：地図をダブルタップした場所を拡大（ピンや山名の上は除く）
+if(touch){
+  map.doubleClickZoom.disable();
+  let ts=null,last=0,lp=null;
+  mc.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:Date.now(),multi:false}}else if(ts)ts.multi=true},{passive:true});
+  mc.addEventListener('touchend',e=>{
+    if(!ts||ts.multi||e.touches.length)return;
+    const c=e.changedTouches[0],now=Date.now();
+    if(Math.hypot(c.clientX-ts.x,c.clientY-ts.y)>10||now-ts.t>300||e.target.closest('.leaflet-marker-icon,.leaflet-tooltip')){last=0;return}
+    if(last&&now-last<330&&Math.hypot(c.clientX-lp.x,c.clientY-lp.y)<40){
+      e.preventDefault();const r=mc.getBoundingClientRect();
+      map.setZoomAround(L.point(c.clientX-r.left,c.clientY-r.top),clampZ(map.getZoom()+1));last=0;
+    }else{last=now;lp={x:c.clientX,y:c.clientY}}
+  },{passive:false});
+}
 let gz=null;
 mc.addEventListener('gesturestart',e=>{e.preventDefault();gz={z:map.getZoom(),p:map.mouseEventToContainerPoint(e)}});
 mc.addEventListener('gesturechange',e=>{e.preventDefault();if(gz)map.setZoomAround(gz.p,clampZ(gz.z+Math.log2(e.scale)),{animate:false})});
@@ -132,7 +159,9 @@ function showTip(k){
 map.on('click',()=>{if(touch&&tipKey)closeTips()});
 function fitPins(){const pts=[...markers.values()].map(x=>x.getLatLng());if(pts.length>1)map.fitBounds(pts,{padding:[50,50],maxZoom:8});else if(pts.length)map.setView(pts[0],8);else map.fitBounds(JP,{padding:[6,6]})}
 // 最初の表示：日本全体を地図いっぱいに
-function initView(){map.fitBounds(JP,{padding:[6,6]})}
+// 標準の表示（日本全体）。これより小さくは縮小しない
+function initView(){map.setMinZoom(0);map.fitBounds(JP,{padding:[6,6],animate:false});map.setMinZoom(map.getZoom())}
+let rv=0;addEventListener('resize',()=>{clearTimeout(rv);rv=setTimeout(()=>{const atMin=map.getZoom()<=map.getMinZoom()+.01;map.invalidateSize();if(atMin)initView();else{const z=map.getZoom();map.setMinZoom(0);const c=map.getCenter();map.fitBounds(JP,{padding:[6,6],animate:false});const m=map.getZoom();map.setMinZoom(m);map.setView(c,Math.max(z,m),{animate:false})}},200)});
 let hot=null;
 function heat(k){if(hot===k)return;const o=markers.get(hot);if(o&&o._icon)o._icon.classList.remove('hot'),o.setZIndexOffset(0);hot=k;const m=markers.get(k);if(m&&m._icon){m._icon.classList.add('hot');m.setZIndexOffset(1000)}}
 document.addEventListener('mouseover',e=>{const c=e.target.closest('.card');heat(c?c.dataset.k:null)});
@@ -179,13 +208,14 @@ function openMt(key,tripId){
   const g=mountains(trips).find(x=>x.key===key);if(!g)return;
   curKey=key;seq=[];
   $('pName').textContent=$('pMini').textContent=g.name;
-  $('pFacts').innerHTML=[['標高',elevTxt(g.elev)],['都道府県',g.pref],['日付',g.trips.map(t=>t.date.replace(/-/g,'.')).join('　')]].filter(f=>f[1]).map(f=>`<div>${f[0]}<b>${esc(f[1])}</b></div>`).join('');
+  $('pFacts').innerHTML=[['標高',elevTxt(g.elev)],['都道府県',g.pref]].filter(f=>f[1]).map(f=>`<div>${f[0]}<b>${esc(f[1])}</b></div>`).join('');
   const sel=g.trips.find(t=>t.id===tripId)||g.trips[0],rest=g.trips.filter(t=>t!==sel);
   $('pTrips').innerHTML=[sel,...rest].map((t,i)=>{
     const items=mediaOf(t).map(x=>tile(x,seq.push(x)-1)).join('');
-    return `${i===1?'<h4 class="others">この山のほかの日の記録</h4>':''}<article class="trip" id="trip-${esc(t.id)}"><h3>${esc(jpDate(t.date))}</h3>${t.note?`<p>${esc(t.note)}</p>`:''}${items?`<div class="masonry${mediaOf(t).length<=2?' few':''}">${items}</div>`:''}</article>`;
+    return `${i===1?'<h4 class="others">この山のほかの記録</h4>':''}<article class="trip" id="trip-${esc(t.id)}">${t.note?`<p>${esc(t.note)}</p>`:''}${items?`<div class="masonry${mediaOf(t).length<=2?' few':''}">${items}</div>`:''}</article>`;
   }).join('');
   $('pMap').hidden=g.lat==null;
+  closeTips();initView();   // 写真に移ったら地図は標準（日本全体）に戻す
   const p=$('page');p.hidden=false;document.body.style.overflow='hidden';
   requestAnimationFrame(()=>{p.classList.add('open');p.scrollTop=0});
   const h='#'+encodeURIComponent(key);
@@ -210,7 +240,7 @@ function slide(x){
   return `<div class="sl"><img src="${esc(x.m.src)}" alt="${esc(x.t.mountain)}の写真" decoding="async" loading="lazy"></div>`;
 }
 function near(i){[...$('lbS').children].forEach((el,j)=>{if(Math.abs(j-i)<=2){const im=el.querySelector('img');if(im&&im.loading!=='eager')im.loading='eager'}})}
-function caption(){const x=seq[li];if(!x)return;$('lbT').innerHTML=`${esc(x.t.mountain)}<small>${esc(jpDate(x.t.date))}</small>`;$('lbC').textContent=`${li+1} / ${seq.length}`;$('lbP').hidden=li<=0;$('lbN').hidden=li>=seq.length-1}
+function caption(){const x=seq[li];if(!x)return;$('lbT').textContent=x.t.mountain;$('lbC').textContent=`${li+1} / ${seq.length}`;$('lbP').hidden=li<=0;$('lbN').hidden=li>=seq.length-1}
 function openLb(i){
   const s=$('lbS');s.innerHTML=seq.map(slide).join('');li=i;near(i);caption();$('lb').hidden=false;
   requestAnimationFrame(()=>{s.style.scrollBehavior='auto';s.scrollLeft=i*s.clientWidth;s.style.scrollBehavior=''});
