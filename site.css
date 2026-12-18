@@ -145,3 +145,7 @@ img{display:block;max-width:100%}
 .trip{padding-top:clamp(24px,4vw,40px)}
 .trip+.trip{margin-top:clamp(20px,3vw,32px);border-top:1px solid var(--line)}
 .trip p{margin-top:0;margin-bottom:4px}
+
+/* 地図：クリック前にスクロールしたとき一度だけ出る案内 */
+.mtip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:600;margin:0;padding:10px 18px;border-radius:22px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
+.mtip.on{opacity:1}

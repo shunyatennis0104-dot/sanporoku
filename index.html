@@ -32,6 +32,7 @@
   <section class="mapsec">
     <div class="mapbox" id="mapbox">
       <div id="map" aria-label="登った山の地図"></div>
+      <p class="mtip" id="mtip" aria-hidden="true">クリックするとスクロールで拡大・縮小できます</p>
     </div>
   </section>
   <div class="wrap">
@@ -90,15 +91,20 @@ const touch=matchMedia('(hover:none)').matches;
 // 1本指（マウス）で移動、2本指（ピンチ）で拡大縮小。通常のスクロールはページに渡す
 const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:13,zoomSnap:.1,zoomDelta:.5,scrollWheelZoom:false,dragging:true,touchZoom:true,bounceAtZoomLimits:false});
 const mc=map.getContainer(),clampZ=z=>Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),z));
-// PC：ホイールで拡大・縮小。日本全体まで縮小したら、それ以上はページのスクロールになる
-let wz=0,wp=null,wr=0;
+// PC：ふつうのスクロールはページを動かす。
+// 地図をクリックした後（カーソルが地図の上にある間）か、⌘/Ctrlを押しながらのスクロールで拡大・縮小
+let wz=0,wp=null,wr=0,wheelOn=false,hinted=false;
+mc.addEventListener('mousedown',()=>{wheelOn=true;$('mtip').classList.remove('on')});
+mc.addEventListener('mouseleave',()=>{wheelOn=false});
 mc.addEventListener('wheel',e=>{
   const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
-  const pinch=e.ctrlKey;                                         // トラックパッドのピンチ
-  if(!pinch){
+  const pinch=e.ctrlKey,key=e.metaKey;                           // ctrlKey：トラックパッドのピンチ／Ctrl＋スクロール
+  if(!pinch&&!key){
     if(touch)return;                                             // スマホ・タブレットはピンチのみ
-    if(mc.getBoundingClientRect().top<-mc.clientHeight/2)return; // 地図が半分以上隠れているときはページをスクロール
-    if(dy>0&&map.getZoom()<=map.getMinZoom()+.01)return;         // 日本全体まで戻ったらページをスクロール
+    if(!wheelOn){                                                // クリック前はページのスクロール
+      if(!hinted){hinted=true;const t=$('mtip');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+      return;
+    }
   }
   e.preventDefault();
   wz+=-dy*(pinch?.012:.0045);wp=map.mouseEventToContainerPoint(e);
