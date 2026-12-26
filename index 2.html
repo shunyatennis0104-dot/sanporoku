@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>山歩録</title>
+<meta name="description" content="登った山の写真と記録。山ごと・日付ごとに写真を眺めたり、地図で登った場所を見たりできます。">
+<meta property="og:title" content="山歩録（さんぽろく）">
+<meta property="og:description" content="登った山の写真と記録。山ごと・日付ごとに写真を眺めたり、地図で登った場所を見たりできます。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="山歩録">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<h1 class="sr">山歩録</h1>   <!-- 画面には出さない。読み上げと検索のための見出し -->
+
+<main id="photos">
+  <section class="mapsec">
+    <div class="mapbox" id="mapbox">
+      <div id="map" aria-label="登った山の地図"></div>
+      <p class="mtip" id="mtip" aria-hidden="true">クリックするとスクロールで拡大・縮小できます</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="bar">
+      <label class="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="山名・都道府県・日付で探す" aria-label="山名・都道府県・日付で探す">
+      </label>
+      <div class="years" id="years"></div>
+    </div>
+    <div id="content"><div class="empty">読み込み中…</div></div>
+  </div>
+</main>
+
+
+<section class="page" id="page" hidden aria-labelledby="pName">
+  <div class="ph-bar" id="pBar">
+    <div class="wrap">
+      <button class="back" id="pBack"><span class="ar" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><svg class="a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></span>一覧</button>
+      <span class="mini" id="pMini"></span>
+      <button class="onmap" id="pMap"><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M14 0C6.3 0 0 6.2 0 13.9 0 24.3 14 40 14 40s14-15.7 14-26.1C28 6.2 21.7 0 14 0z" fill="#e3302f"/><circle cx="14" cy="14" r="5.2" fill="#fff"/></svg>地図で見る</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="mh"><h2 id="pName"></h2><div class="facts" id="pFacts"></div></div>
+    <div id="pTrips"></div>
+    <div class="pg-end"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="写真">
+  <div class="lbh"><span id="lbT"></span><button class="lbx" id="lbX" aria-label="閉じる"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lbs" id="lbS"></div>
+  <button class="lbn p" id="lbP" aria-label="前の写真"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lbn n" id="lbN" aria-label="次の写真"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lbc" id="lbC"></div>
+</div>
+
+<script src="leaflet.js"></script>
+<script src="topojson-client.min.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const Y=window.Yama,{esc,wd,keyOf,mountains,PIN}=Y,$=id=>document.getElementById(id);
+let trips=[],mode='photos',year='all',q='',seq=[],curKey=null,pushed=false;
+const PLAY='<span class="play"><i><svg width="13" height="15" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></i></span>';
+const YTPLAY='<span class="play"><i class="yt"><svg width="13" height="15" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></i></span>';
+const MT='<svg viewBox="0 0 100 60" fill="none" stroke="#c9c9c9" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 58 34 14l14 18 14-22 36 48z"/><path d="M27 24l7-10 7 9"/></svg>';
+const isId=id=>/^[A-Za-z0-9_-]{11}$/.test(id);
+const thumb=m=>m.thumb||m.src;
+const jpDate=d=>{const [y,m,dd]=d.split('-');return `${+y}年${+m}月${+dd}日（${wd(d)}）`};
+const elevTxt=e=>e?Number(e).toLocaleString()+'m':'';
+
+/* ---------- 動き ---------- */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;   // 「動きを減らす」設定の人には動かさない
+let firstPins=!calm;
+// 一覧のカード：画面に入ったら下から順番に（1枚0.05秒ずらす）
+const reveal=('IntersectionObserver' in window)&&!calm?new IntersectionObserver(es=>{
+  es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((e,k)=>{
+    const c=e.target;reveal.unobserve(c);c.style.transitionDelay=(k*.05)+'s';c.classList.add('in');
+    setTimeout(()=>{c.style.transitionDelay='';c.classList.remove('pre','in')},600+k*50);
+  });
+},{rootMargin:'0px 0px -6% 0px'}):null;
+function watchCards(){if(!reveal)return;document.querySelectorAll('#content .cards:not(.mqt) .card,#content .yr,#content .mq').forEach(c=>{c.classList.add('pre');reveal.observe(c)})}
+// ⑥ 絞り込み・検索：残るカードは新しい位置へ滑り、消えるカードは薄くなり、新しく出るカードはふわっと出る
+const keyEl=el=>el.classList.contains('card')?'c'+el.dataset.t:'y'+el.textContent;
+function snapshot(){const m=new Map();document.querySelectorAll('#content .cards:not(.mqt) .card,#content .yr').forEach(el=>m.set(keyEl(el),{el,r:el.getBoundingClientRect()}));return m}
+const nf=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+function flip(before){
+  const seen=new Set();
+  document.querySelectorAll('#content .cards:not(.mqt) .card,#content .yr').forEach(el=>{
+    const k=keyEl(el),b=before.get(k);
+    if(b){
+      seen.add(k);const r=el.getBoundingClientRect(),dx=b.r.left-r.left,dy=b.r.top-r.top;
+      if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
+      el.style.transition='none';el.style.transform=`translate(${dx}px,${dy}px)`;
+      nf(()=>{el.style.transition='transform .5s cubic-bezier(.22,1,.36,1)';el.style.transform='';setTimeout(()=>{el.style.transition=''},550)});
+    }else{el.classList.add('enter');nf(()=>el.classList.remove('enter'))}
+  });
+  before.forEach((b,k)=>{
+    if(seen.has(k)||b.r.bottom<0||b.r.top>innerHeight)return;   // 画面の外で消えるものは省く
+    const g=b.el.cloneNode(true);g.classList.remove('pre','in');g.classList.add('leave');g.removeAttribute('data-k');g.removeAttribute('data-t');
+    Object.assign(g.style,{left:(b.r.left+scrollX)+'px',top:(b.r.top+scrollY)+'px',width:b.r.width+'px',height:b.r.height+'px',transform:'',transitionDelay:''});
+    document.body.appendChild(g);nf(()=>g.classList.add('gone'));setTimeout(()=>g.remove(),400);
+  });
+}
+let firstRender=true;
+
+// 写真：読み込みが終わったらふわっと表示（読み込み済み・失敗した写真もすぐ表示）
+const shown=im=>im.classList.add('ok');
+document.addEventListener('load',e=>{if(e.target.classList&&e.target.classList.contains('fade'))shown(e.target)},true);
+document.addEventListener('error',e=>{if(e.target.classList&&e.target.classList.contains('fade'))shown(e.target)},true);
+function markLoaded(root){root.querySelectorAll('img.fade:not(.ok)').forEach(im=>{if(im.complete)shown(im)})}
+// 写真が読み込まれ、さらに描ける状態（decode）になるまで待つ。スマホで、出した瞬間に一瞬空白やブレが出るのを防ぐ
+const ready=im=>new Promise(r=>{if(!im)return r();const dec=()=>im.decode?im.decode().then(r,r):r();if(im.complete&&im.naturalWidth)return dec();im.addEventListener('load',dec,{once:true});im.addEventListener('error',r,{once:true});setTimeout(r,1500)});
+
+/* ---------- 地図 ---------- */
+const touch=matchMedia('(hover:none)').matches;
+// 1本指（マウス）で移動、2本指（ピンチ）で拡大縮小。通常のスクロールはページに渡す
+const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:13,zoomSnap:.1,zoomDelta:.5,scrollWheelZoom:false,dragging:true,touchZoom:true,bounceAtZoomLimits:false});
+const mc=map.getContainer(),clampZ=z=>Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),z));
+// PC：ふつうのスクロールはページを動かす。
+// 地図をクリックした後（カーソルが地図の上にある間）か、⌘/Ctrlを押しながらのスクロールで拡大・縮小
+let wz=0,wp=null,wr=0,wheelOn=false,hinted=false;
+mc.addEventListener('mousedown',()=>{wheelOn=true;$('mtip').classList.remove('on')});
+mc.addEventListener('mouseleave',()=>{wheelOn=false});
+mc.addEventListener('wheel',e=>{
+  const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
+  const pinch=e.ctrlKey,key=e.metaKey;                           // ctrlKey：トラックパッドのピンチ／Ctrl＋スクロール
+  if(!pinch&&!key){
+    if(touch)return;                                             // スマホ・タブレットはピンチのみ
+    if(!wheelOn){                                                // クリック前はページのスクロール
+      if(!hinted){hinted=true;const t=$('mtip');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+      return;
+    }
+  }
+  e.preventDefault();
+  wz+=-dy*(pinch?.012:.0045);wp=map.mouseEventToContainerPoint(e);
+  if(!wr)wr=requestAnimationFrame(()=>{map.setZoomAround(wp,clampZ(map.getZoom()+wz),{animate:false});wz=0;wr=0});
+},{passive:false});
+// スマホ：地図をダブルタップした場所を拡大（ピンや山名の上は除く）
+if(touch){
+  map.doubleClickZoom.disable();
+  let ts=null,last=0,lp=null;
+  mc.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:Date.now(),multi:false}}else if(ts)ts.multi=true},{passive:true});
+  mc.addEventListener('touchend',e=>{
+    if(!ts||ts.multi||e.touches.length)return;
+    const c=e.changedTouches[0],now=Date.now();
+    if(Math.hypot(c.clientX-ts.x,c.clientY-ts.y)>10||now-ts.t>300||e.target.closest('.leaflet-marker-icon,.leaflet-tooltip')){last=0;return}
+    if(last&&now-last<330&&Math.hypot(c.clientX-lp.x,c.clientY-lp.y)<40){
+      e.preventDefault();const r=mc.getBoundingClientRect();
+      map.setZoomAround(L.point(c.clientX-r.left,c.clientY-r.top),clampZ(map.getZoom()+1));last=0;
+    }else{last=now;lp={x:c.clientX,y:c.clientY}}
+  },{passive:false});
+}
+let gz=null;
+mc.addEventListener('gesturestart',e=>{e.preventDefault();gz={z:map.getZoom(),p:map.mouseEventToContainerPoint(e)}});
+mc.addEventListener('gesturechange',e=>{e.preventDefault();if(gz)map.setZoomAround(gz.p,clampZ(gz.z+Math.log2(e.scale)),{animate:false})});
+mc.addEventListener('gestureend',e=>{e.preventDefault();gz=null});
+if(!touch)L.control.zoom({position:'topright'}).addTo(map);   // スマホはピンチで拡大するのでボタンは出さない
+const JP=[[30.2,129.4],[45.5,145.8]];map.fitBounds(JP,{padding:[6,6]});   // 屋久島〜北海道
+const pinLayer=L.layerGroup().addTo(map),markers=new Map();
+fetch('japan.json').then(r=>r.json()).then(t=>{
+  L.geoJSON(topojson.feature(t,t.objects.p),{interactive:false,style:{fillColor:'#ececec',fillOpacity:1,color:'#fff',weight:1}}).addTo(map).bringToBack();
+}).catch(()=>{});
+// H. 絞り込みの対象外のピンは消さず、薄いグレーで残す（同じ山の組なら描き直さず、色だけを0.4秒で変える）
+let visKeys=new Set();
+function drawPins(ms,vk){
+  visKeys=vk;
+  const same=ms.length===markers.size&&ms.every(g=>g.lat==null||markers.has(g.key))&&[...markers.keys()].every(k=>ms.some(g=>g.key===k));
+  if(same&&markers.size){markers.forEach((m,k)=>setDim(m,!vk.has(k)));return}
+  pinLayer.clearLayers();markers.clear();
+  const drop=firstPins&&ms.length>0;firstPins=false;
+  for(const g of ms){
+    if(g.lat==null)continue;
+    const icon=L.divIcon({className:'pin'+(drop?' drop':''),html:`<div>${PIN}</div>`,iconSize:[28,40],iconAnchor:[14,40],tooltipAnchor:[0,-42]});
+    const mk=L.marker([g.lat,g.lng],{icon,title:g.name,riseOnHover:true}).addTo(pinLayer);
+    const label=`${esc(g.name)}<small>${esc([g.pref,elevTxt(g.elev)].filter(Boolean).join('　'))}</small>`;
+    mk._label=label;
+    if(!touch)mk.bindTooltip(label,{direction:'top',className:'tip'});   // PCはカーソルを合わせると表示
+    mk.on('click',()=>{
+      if(!touch){openMt(g.key);return}
+      if(tipKey===g.key){openMt(g.key);return}      // 2回目のタップで写真へ
+      showTip(g.key);                                 // 1回目は山名を表示
+    });
+    markers.set(g.key,mk);setDim(mk,!vk.has(g.key));
+  }
+  if(drop&&map.getZoom()<=map.getMinZoom()+.01)initView();   // 最初の表示：全部のピンが入る範囲で地図を合わせる
+}
+function setDim(m,d){m._z=d?-500:0;if(m._icon)m._icon.classList.toggle('dim',d);if(hot===null||markers.get(hot)!==m)m.setZIndexOffset(m._z)}
+let tipKey=null,tipL=null;
+function closeTips(){if(tipL){map.removeLayer(tipL);tipL=null}markers.forEach(m=>m.closeTooltip());tipKey=null;heat(null)}
+// スマホ：山名と「写真を見る」を出す（もう一度ピンか「写真を見る」をタップで山のページへ）
+function showTip(k){
+  const mk=markers.get(k);if(!mk)return;closeTips();
+  const pt=map.latLngToContainerPoint(mk.getLatLng()),need=150-pt.y;   // 山名が地図の上で切れないよう少し下げる
+  if(need>0)map.panBy([0,-need],{animate:false});
+  tipL=L.tooltip({direction:'top',className:'tip',interactive:true,offset:[0,-42],opacity:1}).setLatLng(mk.getLatLng()).setContent(`${mk._label}<span class="go" data-k="${esc(k)}">写真を見る</span>`).addTo(map);
+  tipKey=k;heat(k);
+}
+map.on('click',()=>{if(touch&&tipKey)closeTips()});
+function fitPins(){const pts=[...markers].filter(([k])=>visKeys.has(k)).map(([,x])=>x.getLatLng());if(pts.length>1)map.fitBounds(pts,{padding:[50,50],maxZoom:8});else if(pts.length)map.setView(pts[0],8);else map.fitBounds(jpBounds(),JPPAD)}
+// 最初の表示：日本全体を地図いっぱいに
+// 標準の表示（日本全体）。これより小さくは縮小しない
+function jpBounds(){const b=L.latLngBounds(JP);markers.forEach(m=>b.extend(m.getLatLng()));return b}
+const JPPAD={paddingTopLeft:[8,44],paddingBottomRight:[8,8]};   // 上はピンの高さ（40px）分あける
+function initView(){map.setMinZoom(0);map.fitBounds(jpBounds(),{...JPPAD,animate:false});map.setMinZoom(map.getZoom())}
+let rv=0;addEventListener('resize',()=>{clearTimeout(rv);rv=setTimeout(()=>{const atMin=map.getZoom()<=map.getMinZoom()+.01;map.invalidateSize();if(atMin)initView();else{const z=map.getZoom();map.setMinZoom(0);const c=map.getCenter();map.fitBounds(jpBounds(),{...JPPAD,animate:false});const m=map.getZoom();map.setMinZoom(m);map.setView(c,Math.max(z,m),{animate:false})}},200)});
+let hot=null;
+function heat(k){if(hot===k)return;const o=markers.get(hot);if(o&&o._icon)o._icon.classList.remove('hot'),o.setZIndexOffset(o._z||0);hot=k;const m=markers.get(k);if(m&&m._icon){m._icon.classList.add('hot');m.setZIndexOffset(1000)}}
+document.addEventListener('mouseover',e=>{const c=e.target.closest('.card');heat(c?c.dataset.k:null)});
+
+/* ---------- 絞り込み ---------- */
+function matches(t){
+  if(year!=='all'&&!t.date.startsWith(year))return false;
+  if(!q)return true;
+  const hay=[t.mountain,t.pref,t.note,t.date,t.date.replace(/-/g,'/'),t.date.replace(/-/g,'.'),+t.date.slice(5,7)+'月'].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+}
+const mediaOf=t=>[...(t.media||[]).map(m=>({m,t})),...(t.youtube||[]).filter(isId).map(yt=>({yt,t}))];
+const coverOf=g=>{for(const t of g.trips)for(const m of t.media||[])if(m.type==='image')return m;return null};
+function tile(x,i,cls=''){
+  if(x.yt)return `<button class="v ${cls}" data-i="${i}" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${YTPLAY}</button>`;
+  if(x.m.type==='video')return `<button class="v ${cls}" data-i="${i}" aria-label="動画を再生"><video src="${esc(x.m.src)}#t=0.5" preload="metadata" muted playsinline></video>${PLAY}</button>`;
+  return `<button class="${cls}" data-i="${i}" aria-label="写真を開く"><img class="fade" src="${esc(thumb(x.m))}" alt="" loading="lazy"></button>`;
+}
+
+/* ---------- 一覧 ---------- */
+function render(){
+  const before=!firstRender&&!calm?snapshot():null;
+  const all=mountains(trips);
+  const photos=trips.reduce((a,t)=>a+(t.media||[]).filter(m=>m.type==='image').length,0);
+  const ys=[...new Set(trips.map(t=>t.date.slice(0,4)))].sort().reverse();
+  if(year!=='all'&&!ys.includes(year))year='all';
+  const yb=$('years'),old=yb.querySelector('.ypill'),from=old?{x:old.offsetLeft,w:old.offsetWidth}:null;
+  yb.innerHTML=ys.length>1?['all',...ys].map(y=>`<button data-y="${esc(y)}" aria-pressed="${y===year}">${y==='all'?'すべて':esc(y)}</button>`).join(''):'';
+  placePill(from);
+  const vis=trips.filter(matches),vk=new Set(mountains(vis).map(g=>g.key));
+  drawPins(all,vk);
+  const el=$('content');seq=[];
+  if(!trips.length){el.innerHTML='<div class="empty"><b>まだ記録がありません</b>最初の山の写真を待っています。</div>';return}
+  if(!vis.length){el.innerHTML='<div class="empty"><b>見つかりませんでした</b>山名や都道府県、「2026/08」のような日付でも探せます。</div>';if(before)flip(before);firstRender=false;return}
+  const loop=year==='all'&&!q.trim();   // 「すべて」で検索していない時だけ、年ごとに横へ流す
+  const modeChanged=before&&loopMode!==loop;loopMode=loop;
+  const sorted=[...vis].sort((a,b)=>b.date.localeCompare(a.date));let h='',cy='',open=false;
+  const kinds={};sorted.forEach(t=>{const y=t.date.slice(0,4);(kinds[y]=kinds[y]||new Set()).add(keyOf(t.mountain))});   // 年ごとの山の種類の数
+  for(const t of sorted){
+    const y=t.date.slice(0,4);
+    if(y!==cy){if(open)h+=loop?'</div></div>':'</div>';cy=y;open=true;h+=`<h3 class="yr">${esc(y)}</h3>`+(loop?`<div class="mq${kinds[y].size<2?' still':''}"><div class="cards mqt">`:'<div class="cards">')}   // 山が1種類だけの年は流さない
+    const ims=(t.media||[]).filter(m=>m.type==='image'),c=ims[0],c2=!touch&&ims[1];   // 2枚目はマウスを乗せた時のワイプ用（スマホでは読み込まない）
+    h+=`<button class="card" data-k="${esc(keyOf(t.mountain))}" data-t="${esc(t.id)}"${loop?` aria-label="${esc(t.mountain)} ${esc(t.date.replace(/-/g,'.'))}"`:''}><span class="ph${c2?' wipe':''}">${c?(c2?`<img class="b fade" src="${esc(thumb(c2))}" alt="" loading="lazy">`:'')+`<img class="${c2?'a ':''}fade" src="${esc(thumb(c))}" alt="" loading="lazy">`:`<span class="nophoto">${MT}</span>`}</span><span class="t"><span class="h">${esc(t.mountain)}</span><span class="d">${esc(t.date.replace(/-/g,'.'))}</span></span><span class="s">${esc([t.pref,elevTxt(t.elev)].filter(Boolean).join('　'))}</span></button>`;
+  }
+  if(open)h+=loop?'</div></div>':'</div>';
+  el.innerHTML=h;markLoaded(el);el.classList.toggle('looping',loop);
+  if(loop)setupLoops();
+  if(modeChanged){el.querySelectorAll('.yr,.mq,.cards').forEach(x=>{x.classList.add('enter');nf(()=>x.classList.remove('enter'))})}   // 流れる⇔並ぶの切り替えは、ふわっと出すだけ
+  else if(before)flip(before);else watchCards();   // 最初の表示はスクロールで順に出す、絞り込みの時は並び替わる動き
+  firstRender=false;
+}
+// 年ごとのカルーセル：カードを画面幅より長くなるまで繰り返し、同じ並びをもう1組つなげて、1組分ずつ左へ流し続ける
+let loopMode=false,loopW=0;
+function setupLoops(){
+  loopW=$('content').clientWidth;
+  document.querySelectorAll('#content .mq').forEach(mq=>{
+    const tr=mq.querySelector('.mqt');tr.querySelectorAll('.clone').forEach(c=>c.remove());tr.style.removeProperty('--mqw');tr.classList.remove('run');
+    if(calm||mq.classList.contains('still'))return;   // 動きを減らす設定・山が1種類の年：流さない   // 動きを減らす設定：流さず、指で横にスクロールできる並びのまま
+    const base=[...tr.children];if(!base.length)return;
+    const unit=()=>tr.lastElementChild.getBoundingClientRect().right-tr.firstElementChild.getBoundingClientRect().left;
+    const mk=c=>{const n=c.cloneNode(true);n.classList.add('clone');n.classList.remove('pre','in');n.style.transitionDelay='';n.setAttribute('aria-hidden','true');n.tabIndex=-1;return n};
+    let guard=0;while(unit()<mq.clientWidth&&guard++<20)base.forEach(c=>tr.appendChild(mk(c)));   // 少ない年は画面幅を埋めるまで繰り返す
+    const set=[...tr.children],first=set[0];
+    set.forEach(c=>tr.appendChild(mk(c)));   // 同じ並びをもう1組
+    const w=tr.children[set.length].getBoundingClientRect().left-first.getBoundingClientRect().left;
+    tr.style.setProperty('--mqw',w+'px');tr.style.animationDuration=(w/(touch?30:40))+'s';   // 1秒に40px（スマホは30px）
+    tr.classList.add('run');
+  });
+  pickLive();
+}
+// 案1：流すのは、画面の真ん中に一番近い年の列だけ（ほかの列はその場で止まって待つ）
+let liveRaf=0;
+function pickLive(){
+  liveRaf=0;const rows=[...document.querySelectorAll('#content .mq')];if(!rows.length)return;   // 止まる年（山が1種類）が真ん中の時は、どの列も流さない
+  const mid=innerHeight/2;let best=null,bd=Infinity;
+  rows.forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=m}});
+  rows.forEach(m=>m.classList.toggle('live',m===best));
+}
+addEventListener('scroll',()=>{if(loopMode&&!liveRaf)liveRaf=requestAnimationFrame(pickLive)},{passive:true});
+addEventListener('resize',()=>{if(loopMode&&!liveRaf)liveRaf=requestAnimationFrame(pickLive)});
+let loopRz=0;addEventListener('resize',()=>{clearTimeout(loopRz);loopRz=setTimeout(()=>{if(loopMode&&Math.abs($('content').clientWidth-loopW)>2)setupLoops()},200)});
+// スマホ：指で押さえている間だけ止める
+document.addEventListener('touchstart',e=>{const m=e.target.closest('.mq');if(m)m.classList.add('hold')},{passive:true});
+['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>document.querySelectorAll('.mq.hold').forEach(m=>m.classList.remove('hold')),{passive:true}));
+
+// G. 選んでいる年の黒い丸：前の位置から新しい位置へ0.4秒で滑る
+function placePill(from){
+  const yb=$('years'),on=yb.querySelector('[aria-pressed=true]');yb.classList.toggle('pilled',!!on);if(!on)return;
+  let pl=yb.querySelector('.ypill');if(!pl){pl=document.createElement('span');pl.className='ypill';pl.setAttribute('aria-hidden','true');yb.prepend(pl)}
+  const to={x:on.offsetLeft,w:on.offsetWidth},set=r=>{pl.style.left=r.x+'px';pl.style.width=r.w+'px'};
+  if(from&&!calm&&(from.x!==to.x||from.w!==to.w)){pl.classList.add('still');set(from);void pl.offsetWidth;pl.classList.remove('still')}else{pl.classList.add('still');set(to);void pl.offsetWidth;pl.classList.remove('still');return}
+  set(to);
+}
+if(document.fonts)document.fonts.ready.then(()=>placePill(null));
+addEventListener('resize',()=>placePill(null));
+
+/* ---------- 山のページ ---------- */
+function openMt(key,tripId){
+  const g=mountains(trips).find(x=>x.key===key);if(!g)return;
+  curKey=key;seq=[];
+  $('pName').textContent=$('pMini').textContent=g.name;
+  $('pFacts').innerHTML=[['標高',elevTxt(g.elev)],['都道府県',g.pref]].filter(f=>f[1]).map(f=>`<div>${f[0]}<b>${esc(f[1])}</b></div>`).join('');
+  const sel=g.trips.find(t=>t.id===tripId)||g.trips[0],rest=g.trips.filter(t=>t!==sel);
+  $('pTrips').innerHTML=[sel,...rest].map((t,i)=>{
+    const items=mediaOf(t).map(x=>tile(x,seq.push(x)-1)).join('');
+    return `${i===1?'<h4 class="others">この山のほかの記録</h4>':''}<article class="trip" id="trip-${esc(t.id)}">${t.note?`<p>${esc(t.note)}</p>`:''}${items?`<div class="masonry${mediaOf(t).length<=2?' few':''}">${items}</div>`:''}</article>`;
+  }).join('');
+  $('pMap').hidden=g.lat==null;
+  watchTiles();
+  closeTips();initView();   // 写真に移ったら地図は標準（日本全体）に戻す
+  const p=$('page');p.classList.remove('open');p.hidden=false;void p.offsetHeight;document.body.style.overflow='hidden';   // 一度描画してから開く（下からせり上がる動きのため）
+  requestAnimationFrame(()=>{p.classList.add('open');p.scrollTop=0});
+  const h='#'+encodeURIComponent(key);
+  if(location.hash!==h){location.hash=h;pushed=true}
+}
+// J. 山のページの写真：画面に入ったものから上の順に0.05秒ずつずらしてふわっと出す
+// スマホでは使わない（iPhoneのSafariは、段組みの写真に動きを付けると、最初の1枚が一瞬暗く描かれることがあるため）
+const tileIO=('IntersectionObserver' in window)&&!calm&&!touch?new IntersectionObserver(es=>{
+  es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((e,k)=>{
+    const c=e.target;tileIO.unobserve(c);const d=Math.min(k*.05,.6);c.style.transitionDelay=d+'s';c.classList.add('in');
+    setTimeout(()=>{c.style.transitionDelay='';c.classList.remove('pre','in')},600+d*1000);
+  });
+},{root:$('page'),rootMargin:'0px 0px -4% 0px'}):null;
+function watchTiles(){if(!tileIO)return;tileIO.disconnect();$('pTrips').querySelectorAll('.masonry>button').forEach(b=>{b.classList.add('pre');tileIO.observe(b)})}
+function closePage(fromHash){
+  const p=$('page');if(p.hidden)return;
+  p.classList.remove('open');document.body.style.overflow='';curKey=null;
+  setTimeout(()=>{if(!p.classList.contains('open'))p.hidden=true},calm?0:500);   // 閉じる動き（0.5秒）が終わってから隠す
+  if(!fromHash){if(pushed){pushed=false;history.back()}else history.replaceState(null,'',location.pathname+location.search)}
+}
+$('pBack').onclick=()=>closePage();
+$('page').addEventListener('scroll',()=>$('pBar').classList.toggle('stuck',$('page').scrollTop>140),{passive:true});
+$('pMap').onclick=()=>{const k=curKey;closePage();const mk=markers.get(k);if(!mk)return;setTimeout(()=>{scrollTo({top:0,behavior:'smooth'});map.setView(mk.getLatLng(),9);setTimeout(()=>{if(touch)showTip(k);else{closeTips();mk.openTooltip();heat(k)}},350)},300)};
+addEventListener('hashchange',()=>{const k=decodeURIComponent(location.hash.slice(1));if(k){if(k!==curKey)openMt(k)}else{pushed=false;closePage(true)}});
+
+/* ---------- 写真ビューア（横スライド） ---------- */
+let li=0,slT=0;
+function slide(x){
+  if(x.yt)return `<div class="sl"><button class="ytb" data-yt="${x.yt}" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${YTPLAY}</button></div>`;
+  if(x.m.type==='video')return `<div class="sl"><video src="${esc(x.m.src)}" controls playsinline preload="metadata"></video></div>`;
+  return `<div class="sl"><img class="fade" src="${esc(x.m.src)}" alt="${esc(x.t.mountain)}の写真" decoding="async" loading="lazy"></div>`;
+}
+function near(i){[...$('lbS').children].forEach((el,j)=>{if(Math.abs(j-i)<=2){const im=el.querySelector('img');if(im&&im.loading!=='eager')im.loading='eager'}})}
+function caption(){const x=seq[li];if(!x)return;$('lbT').textContent=x.t.mountain;$('lbC').textContent=`${li+1} / ${seq.length}`;$('lbP').hidden=li<=0;$('lbN').hidden=li>=seq.length-1}
+const LBE='cubic-bezier(.22,1,.36,1)';
+function fly(src,from,to,done,hold){   // from/to：画面上の四角。写真を from から to へ動かす（hold：終わる前に待つもの）
+  const im=new Image();im.src=src;im.className='lbfly';
+  // 最後まで translate3d のままにする（none に戻すと、スマホで最後の瞬間に描き直されてブレて見える）
+  Object.assign(im.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',transform:`translate3d(${from.left-to.left}px,${from.top-to.top}px,0) scale(${from.width/to.width},${from.height/to.height})`});
+  document.body.appendChild(im);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition=`transform .45s ${LBE}`;im.style.transform='translate3d(0,0,0) scale(1,1)'}));
+  // 着いたら、下の本物の写真を出してから、飛んできた写真を0.2秒で薄くして消す（パッと入れ替えると、粗い写真→くっきりの差がブレに見える）
+  let fin=false;const end=()=>{if(fin)return;fin=true;Promise.resolve(hold).then(()=>{done&&done();requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition='opacity .2s ease';im.style.opacity='0';setTimeout(()=>im.remove(),220)}))})};
+  im.addEventListener('transitionend',end);setTimeout(end,600);
+}
+function fitRect(ratio){   // 拡大表示で写真が収まる位置
+  const sl=$('lbS').getBoundingClientRect(),cs=getComputedStyle($('lbS').firstElementChild||$('lbS'));
+  const pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,aw=sl.width-pl-pr,ah=sl.height;
+  let w=aw,h=w/ratio;if(h>ah){h=ah;w=h*ratio}
+  return {left:sl.left+pl+(aw-w)/2,top:sl.top+(ah-h)/2,width:w,height:h};
+}
+const thumbOfIdx=i=>{const b=document.querySelector(`#page [data-i="${i}"]`),im=b&&b.querySelector('img');if(!im||!im.naturalWidth||b.classList.contains('v'))return null;const r=im.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?im:null};
+function openLb(i){
+  const s=$('lbS'),lb=$('lb'),x=seq[i];s.innerHTML=seq.map(slide).join('');li=i;near(i);caption();markLoaded(s);
+  const th=!calm&&x&&!x.yt&&x.m.type==='image'&&thumbOfIdx(i);
+  lb.classList.remove('closing','flying');if(!calm)lb.classList.add('opening');if(th)lb.classList.add('flying');
+  lb.hidden=false;
+  requestAnimationFrame(()=>{
+    s.style.scrollBehavior='auto';s.scrollLeft=i*s.clientWidth;s.style.scrollBehavior='';
+    if(th)fly(th.currentSrc||th.src,th.getBoundingClientRect(),fitRect(th.naturalWidth/th.naturalHeight),()=>lb.classList.remove('flying'),ready(s.children[i]?.querySelector('img')));   // タップした写真の位置から広がる
+    requestAnimationFrame(()=>lb.classList.remove('opening'));
+  });
+}
+function stopMedia(el){if(!el)return;el.querySelectorAll('video').forEach(v=>v.pause());const w=el.querySelector('.ytw');if(w){const id=w.dataset.yt;w.outerHTML=`<button class="ytb" data-yt="${id}" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="">${YTPLAY}</button>`}}
+function settle(){const s=$('lbS'),n=Math.max(0,Math.min(seq.length-1,Math.round(s.scrollLeft/s.clientWidth)));if(n!==li){stopMedia(s.children[li]);li=n;near(li);caption()}}
+function go(d){const s=$('lbS'),n=Math.max(0,Math.min(seq.length-1,li+d));s.scrollTo({left:n*s.clientWidth,behavior:'smooth'})}
+function closeLb(){
+  const lb=$('lb');if(lb.hidden||lb.classList.contains('closing'))return;
+  const finish=()=>{lb.hidden=true;lb.classList.remove('closing','flying');$('lbS').innerHTML=''};
+  if(calm){finish();return}
+  const x=seq[li],th=x&&!x.yt&&x.m.type==='image'&&thumbOfIdx(li),cur=$('lbS').children[li]?.querySelector('img');
+  lb.classList.add('closing');
+  if(th&&cur&&cur.naturalWidth){
+    const r=cur.getBoundingClientRect();lb.classList.add('flying');
+    fly(cur.currentSrc||cur.src,r,th.getBoundingClientRect(),finish);   // 今の表示位置から、元の写真の位置へ戻る
+  }else setTimeout(finish,350);
+}
+$('lbS').addEventListener('scroll',()=>{clearTimeout(slT);slT=setTimeout(settle,80)},{passive:true});
+$('lbS').addEventListener('click',e=>{
+  const y=e.target.closest('.ytb');if(y){const id=y.dataset.yt;y.outerHTML=`<div class="ytw" data-yt="${id}"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="YouTube動画" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;return}
+  if(e.target.classList.contains('sl'))closeLb();
+});
+addEventListener('resize',()=>{if(!$('lb').hidden){const s=$('lbS');s.style.scrollBehavior='auto';s.scrollLeft=li*s.clientWidth;s.style.scrollBehavior=''}});
+// スマホ：写真を下に引っぱって閉じる（離した時に十分下げていれば閉じる、足りなければ元に戻る）
+{
+  const S=$('lbS'),lb=$('lb');let sw=null;
+  S.addEventListener('touchstart',e=>{if(e.touches.length!==1||lb.classList.contains('closing')){sw=null;return}const t=e.touches[0];sw={x:t.clientX,y:t.clientY,t:Date.now(),on:false,el:S.children[li]}},{passive:true});
+  S.addEventListener('touchmove',e=>{
+    if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+    if(!sw.on){if(Math.abs(dy)<10&&Math.abs(dx)<10)return;if(dy>0&&dy>Math.abs(dx)*1.2)sw.on=true;else{sw=null;return}}
+    e.preventDefault();sw.dy=Math.max(0,dy);sw.dx=dx;
+    const k=Math.min(sw.dy/400,1);
+    sw.el.style.transition='none';sw.el.style.transform=`translate(${dx*.3}px,${sw.dy}px) scale(${1-k*.18})`;
+    lb.style.transition='none';lb.style.backgroundColor=`rgba(0,0,0,${1-k*.85})`;lb.classList.add('dragging');
+  },{passive:false});
+  S.addEventListener('touchend',()=>{
+    if(!sw||!sw.on){sw=null;return}
+    const v=sw.dy/Math.max(1,Date.now()-sw.t),el=sw.el;
+    lb.classList.remove('dragging');lb.style.transition='';
+    if(sw.dy>110||v>.6){lb.style.backgroundColor='';closeLb();setTimeout(()=>{el.style.transform='';el.style.transition=''},700)}   // 閉じる
+    else{el.style.transition='transform .35s cubic-bezier(.22,1,.36,1)';el.style.transform='';lb.style.backgroundColor=''}   // 元に戻る
+    sw=null;
+  });
+}
+$('lbX').onclick=closeLb;$('lbP').onclick=()=>go(-1);$('lbN').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{
+  if(!$('lb').hidden){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);return}
+  if(e.key==='Escape')closePage();
+});
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#lb'))return;
+  const tl=e.target.closest('[data-i]');if(tl){openLb(+tl.dataset.i);return}
+  const k=e.target.closest('[data-k]');if(k)openMt(k.dataset.k,k.dataset.t);
+});
+$('years').onclick=e=>{const b=e.target.closest('[data-y]');if(b){year=b.dataset.y;render();fitPins()}};
+let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();render();fitPins()},200)};
+
+
+/* ---------- 読み込み ---------- */
+fetch('trips.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  trips=(d.trips||[]).filter(t=>t&&t.mountain&&/^\d{4}-\d{2}-\d{2}$/.test(t.date));
+  render();map.invalidateSize();initView();
+  const k=decodeURIComponent(location.hash.slice(1));if(k)openMt(k);
+}).catch(()=>{$('content').innerHTML='<div class="empty"><b>記録を読み込めませんでした</b>通信状況を確認して、ページを開き直してください。</div>'});
+}
+</script>
+</body>
+</html>
