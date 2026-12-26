@@ -96,14 +96,14 @@ const reveal=('IntersectionObserver' in window)&&!calm?new IntersectionObserver(
     setTimeout(()=>{c.style.transitionDelay='';c.classList.remove('pre','in')},600+k*50);
   });
 },{rootMargin:'0px 0px -6% 0px'}):null;
-function watchCards(){if(!reveal)return;document.querySelectorAll('#content .card,#content .yr').forEach(c=>{c.classList.add('pre');reveal.observe(c)})}
+function watchCards(){if(!reveal)return;document.querySelectorAll('#content .cards:not(.mqt) .card,#content .yr,#content .mq').forEach(c=>{c.classList.add('pre');reveal.observe(c)})}
 // ⑥ 絞り込み・検索：残るカードは新しい位置へ滑り、消えるカードは薄くなり、新しく出るカードはふわっと出る
 const keyEl=el=>el.classList.contains('card')?'c'+el.dataset.t:'y'+el.textContent;
-function snapshot(){const m=new Map();document.querySelectorAll('#content .card,#content .yr').forEach(el=>m.set(keyEl(el),{el,r:el.getBoundingClientRect()}));return m}
+function snapshot(){const m=new Map();document.querySelectorAll('#content .cards:not(.mqt) .card,#content .yr').forEach(el=>m.set(keyEl(el),{el,r:el.getBoundingClientRect()}));return m}
 const nf=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
 function flip(before){
   const seen=new Set();
-  document.querySelectorAll('#content .card,#content .yr').forEach(el=>{
+  document.querySelectorAll('#content .cards:not(.mqt) .card,#content .yr').forEach(el=>{
     const k=keyEl(el),b=before.get(k);
     if(b){
       seen.add(k);const r=el.getBoundingClientRect(),dx=b.r.left-r.left,dy=b.r.top-r.top;
@@ -126,7 +126,8 @@ const shown=im=>im.classList.add('ok');
 document.addEventListener('load',e=>{if(e.target.classList&&e.target.classList.contains('fade'))shown(e.target)},true);
 document.addEventListener('error',e=>{if(e.target.classList&&e.target.classList.contains('fade'))shown(e.target)},true);
 function markLoaded(root){root.querySelectorAll('img.fade:not(.ok)').forEach(im=>{if(im.complete)shown(im)})}
-const ready=im=>new Promise(r=>{if(!im||(im.complete&&im.naturalWidth))return r();im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});setTimeout(r,1500)});
+// 写真が読み込まれ、さらに描ける状態（decode）になるまで待つ。スマホで、出した瞬間に一瞬空白やブレが出るのを防ぐ
+const ready=im=>new Promise(r=>{if(!im)return r();const dec=()=>im.decode?im.decode().then(r,r):r();if(im.complete&&im.naturalWidth)return dec();im.addEventListener('load',dec,{once:true});im.addEventListener('error',r,{once:true});setTimeout(r,1500)});
 
 /* ---------- 地図 ---------- */
 const touch=matchMedia('(hover:none)').matches;
@@ -172,7 +173,7 @@ mc.addEventListener('gesturestart',e=>{e.preventDefault();gz={z:map.getZoom(),p:
 mc.addEventListener('gesturechange',e=>{e.preventDefault();if(gz)map.setZoomAround(gz.p,clampZ(gz.z+Math.log2(e.scale)),{animate:false})});
 mc.addEventListener('gestureend',e=>{e.preventDefault();gz=null});
 if(!touch)L.control.zoom({position:'topright'}).addTo(map);   // スマホはピンチで拡大するのでボタンは出さない
-const JP=[[31.0,129.6],[45.5,145.8]];map.fitBounds(JP,{padding:[6,6]});
+const JP=[[30.2,129.4],[45.5,145.8]];map.fitBounds(JP,{padding:[6,6]});   // 屋久島〜北海道
 const pinLayer=L.layerGroup().addTo(map),markers=new Map();
 fetch('japan.json').then(r=>r.json()).then(t=>{
   L.geoJSON(topojson.feature(t,t.objects.p),{interactive:false,style:{fillColor:'#ececec',fillOpacity:1,color:'#fff',weight:1}}).addTo(map).bringToBack();
@@ -185,11 +186,9 @@ function drawPins(ms,vk){
   if(same&&markers.size){markers.forEach((m,k)=>setDim(m,!vk.has(k)));return}
   pinLayer.clearLayers();markers.clear();
   const drop=firstPins&&ms.length>0;firstPins=false;
-  const order=drop?[...ms].sort((a,b)=>(b.lat??0)-(a.lat??0)):[];
   for(const g of ms){
     if(g.lat==null)continue;
-    const dl=drop?Math.min(order.indexOf(g)*.05,.8):0;
-    const icon=L.divIcon({className:'pin'+(drop?' drop':''),html:`<div${drop?` style="--d:${dl}s"`:''}>${PIN}</div>`,iconSize:[28,40],iconAnchor:[14,40],tooltipAnchor:[0,-42]});
+    const icon=L.divIcon({className:'pin'+(drop?' drop':''),html:`<div>${PIN}</div>`,iconSize:[28,40],iconAnchor:[14,40],tooltipAnchor:[0,-42]});
     const mk=L.marker([g.lat,g.lng],{icon,title:g.name,riseOnHover:true}).addTo(pinLayer);
     const label=`${esc(g.name)}<small>${esc([g.pref,elevTxt(g.elev)].filter(Boolean).join('　'))}</small>`;
     mk._label=label;
@@ -201,6 +200,7 @@ function drawPins(ms,vk){
     });
     markers.set(g.key,mk);setDim(mk,!vk.has(g.key));
   }
+  if(drop&&map.getZoom()<=map.getMinZoom()+.01)initView();   // 最初の表示：全部のピンが入る範囲で地図を合わせる
 }
 function setDim(m,d){m._z=d?-500:0;if(m._icon)m._icon.classList.toggle('dim',d);if(hot===null||markers.get(hot)!==m)m.setZIndexOffset(m._z)}
 let tipKey=null,tipL=null;
@@ -214,11 +214,13 @@ function showTip(k){
   tipKey=k;heat(k);
 }
 map.on('click',()=>{if(touch&&tipKey)closeTips()});
-function fitPins(){const pts=[...markers].filter(([k])=>visKeys.has(k)).map(([,x])=>x.getLatLng());if(pts.length>1)map.fitBounds(pts,{padding:[50,50],maxZoom:8});else if(pts.length)map.setView(pts[0],8);else map.fitBounds(JP,{padding:[6,6]})}
+function fitPins(){const pts=[...markers].filter(([k])=>visKeys.has(k)).map(([,x])=>x.getLatLng());if(pts.length>1)map.fitBounds(pts,{padding:[50,50],maxZoom:8});else if(pts.length)map.setView(pts[0],8);else map.fitBounds(jpBounds(),JPPAD)}
 // 最初の表示：日本全体を地図いっぱいに
 // 標準の表示（日本全体）。これより小さくは縮小しない
-function initView(){map.setMinZoom(0);map.fitBounds(JP,{padding:[6,6],animate:false});map.setMinZoom(map.getZoom())}
-let rv=0;addEventListener('resize',()=>{clearTimeout(rv);rv=setTimeout(()=>{const atMin=map.getZoom()<=map.getMinZoom()+.01;map.invalidateSize();if(atMin)initView();else{const z=map.getZoom();map.setMinZoom(0);const c=map.getCenter();map.fitBounds(JP,{padding:[6,6],animate:false});const m=map.getZoom();map.setMinZoom(m);map.setView(c,Math.max(z,m),{animate:false})}},200)});
+function jpBounds(){const b=L.latLngBounds(JP);markers.forEach(m=>b.extend(m.getLatLng()));return b}
+const JPPAD={paddingTopLeft:[8,44],paddingBottomRight:[8,8]};   // 上はピンの高さ（40px）分あける
+function initView(){map.setMinZoom(0);map.fitBounds(jpBounds(),{...JPPAD,animate:false});map.setMinZoom(map.getZoom())}
+let rv=0;addEventListener('resize',()=>{clearTimeout(rv);rv=setTimeout(()=>{const atMin=map.getZoom()<=map.getMinZoom()+.01;map.invalidateSize();if(atMin)initView();else{const z=map.getZoom();map.setMinZoom(0);const c=map.getCenter();map.fitBounds(jpBounds(),{...JPPAD,animate:false});const m=map.getZoom();map.setMinZoom(m);map.setView(c,Math.max(z,m),{animate:false})}},200)});
 let hot=null;
 function heat(k){if(hot===k)return;const o=markers.get(hot);if(o&&o._icon)o._icon.classList.remove('hot'),o.setZIndexOffset(o._z||0);hot=k;const m=markers.get(k);if(m&&m._icon){m._icon.classList.add('hot');m.setZIndexOffset(1000)}}
 document.addEventListener('mouseover',e=>{const c=e.target.closest('.card');heat(c?c.dataset.k:null)});
@@ -253,18 +255,45 @@ function render(){
   const el=$('content');seq=[];
   if(!trips.length){el.innerHTML='<div class="empty"><b>まだ記録がありません</b>最初の山の写真を待っています。</div>';return}
   if(!vis.length){el.innerHTML='<div class="empty"><b>見つかりませんでした</b>山名や都道府県、「2026/08」のような日付でも探せます。</div>';if(before)flip(before);firstRender=false;return}
+  const loop=year==='all'&&!q.trim();   // 「すべて」で検索していない時だけ、年ごとに横へ流す
+  const modeChanged=before&&loopMode!==loop;loopMode=loop;
   const sorted=[...vis].sort((a,b)=>b.date.localeCompare(a.date));let h='',cy='',open=false;
   for(const t of sorted){
     const y=t.date.slice(0,4);
-    if(y!==cy){if(open)h+='</div>';cy=y;open=true;h+=`<h3 class="yr">${esc(y)}</h3><div class="cards">`}
+    if(y!==cy){if(open)h+=loop?'</div></div>':'</div>';cy=y;open=true;h+=`<h3 class="yr">${esc(y)}</h3>`+(loop?'<div class="mq"><div class="cards mqt">':'<div class="cards">')}
     const ims=(t.media||[]).filter(m=>m.type==='image'),c=ims[0],c2=!touch&&ims[1];   // 2枚目はマウスを乗せた時のワイプ用（スマホでは読み込まない）
     h+=`<button class="card" data-k="${esc(keyOf(t.mountain))}" data-t="${esc(t.id)}"><span class="ph${c2?' wipe':''}">${c?(c2?`<img class="b fade" src="${esc(thumb(c2))}" alt="" loading="lazy">`:'')+`<img class="${c2?'a ':''}fade" src="${esc(thumb(c))}" alt="" loading="lazy">`:`<span class="nophoto">${MT}</span>`}</span><span class="t"><span class="h">${esc(t.mountain)}</span><span class="d">${esc(t.date.replace(/-/g,'.'))}</span></span><span class="s">${esc([t.pref,elevTxt(t.elev)].filter(Boolean).join('　'))}</span></button>`;
   }
-  if(open)h+='</div>';
-  el.innerHTML=h;markLoaded(el);
-  if(before)flip(before);else watchCards();   // 最初の表示はスクロールで順に出す、絞り込みの時は並び替わる動き
+  if(open)h+=loop?'</div></div>':'</div>';
+  el.innerHTML=h;markLoaded(el);el.classList.toggle('looping',loop);
+  if(loop)setupLoops();
+  if(modeChanged){el.querySelectorAll('.yr,.mq,.cards').forEach(x=>{x.classList.add('enter');nf(()=>x.classList.remove('enter'))})}   // 流れる⇔並ぶの切り替えは、ふわっと出すだけ
+  else if(before)flip(before);else watchCards();   // 最初の表示はスクロールで順に出す、絞り込みの時は並び替わる動き
   firstRender=false;
 }
+// 年ごとのカルーセル：カードを画面幅より長くなるまで繰り返し、同じ並びをもう1組つなげて、1組分ずつ左へ流し続ける
+let loopMode=false,loopW=0;
+function setupLoops(){
+  loopW=$('content').clientWidth;
+  document.querySelectorAll('#content .mq').forEach(mq=>{
+    const tr=mq.querySelector('.mqt');tr.querySelectorAll('.clone').forEach(c=>c.remove());tr.style.removeProperty('--mqw');tr.classList.remove('run');
+    if(calm)return;   // 動きを減らす設定：流さず、指で横にスクロールできる並びのまま
+    const base=[...tr.children];if(!base.length)return;
+    const unit=()=>tr.lastElementChild.getBoundingClientRect().right-tr.firstElementChild.getBoundingClientRect().left;
+    const mk=c=>{const n=c.cloneNode(true);n.classList.add('clone');n.classList.remove('pre','in');n.style.transitionDelay='';n.setAttribute('aria-hidden','true');n.tabIndex=-1;return n};
+    let guard=0;while(unit()<mq.clientWidth&&guard++<20)base.forEach(c=>tr.appendChild(mk(c)));   // 少ない年は画面幅を埋めるまで繰り返す
+    const set=[...tr.children],first=set[0];
+    set.forEach(c=>tr.appendChild(mk(c)));   // 同じ並びをもう1組
+    const w=tr.children[set.length].getBoundingClientRect().left-first.getBoundingClientRect().left;
+    tr.style.setProperty('--mqw',w+'px');tr.style.animationDuration=(w/(touch?30:40))+'s';   // 1秒に40px（スマホは30px）
+    tr.classList.add('run');
+  });
+}
+let loopRz=0;addEventListener('resize',()=>{clearTimeout(loopRz);loopRz=setTimeout(()=>{if(loopMode&&Math.abs($('content').clientWidth-loopW)>2)setupLoops()},200)});
+// スマホ：指で押さえている間だけ止める
+document.addEventListener('touchstart',e=>{const m=e.target.closest('.mq');if(m)m.classList.add('hold')},{passive:true});
+['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>document.querySelectorAll('.mq.hold').forEach(m=>m.classList.remove('hold')),{passive:true}));
+
 // G. 選んでいる年の黒い丸：前の位置から新しい位置へ0.4秒で滑る
 function placePill(from){
   const yb=$('years'),on=yb.querySelector('[aria-pressed=true]');yb.classList.toggle('pilled',!!on);if(!on)return;
@@ -326,10 +355,12 @@ function caption(){const x=seq[li];if(!x)return;$('lbT').textContent=x.t.mountai
 const LBE='cubic-bezier(.22,1,.36,1)';
 function fly(src,from,to,done,hold){   // from/to：画面上の四角。写真を from から to へ動かす（hold：終わる前に待つもの）
   const im=new Image();im.src=src;im.className='lbfly';
-  Object.assign(im.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`});
+  // 最後まで translate3d のままにする（none に戻すと、スマホで最後の瞬間に描き直されてブレて見える）
+  Object.assign(im.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',transform:`translate3d(${from.left-to.left}px,${from.top-to.top}px,0) scale(${from.width/to.width},${from.height/to.height})`});
   document.body.appendChild(im);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition=`transform .45s ${LBE}`;im.style.transform='none'}));
-  let fin=false;const end=()=>{if(fin)return;fin=true;Promise.resolve(hold).then(()=>{done&&done();requestAnimationFrame(()=>im.remove())})};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition=`transform .45s ${LBE}`;im.style.transform='translate3d(0,0,0) scale(1,1)'}));
+  // 着いたら、下の本物の写真を出してから、飛んできた写真を0.2秒で薄くして消す（パッと入れ替えると、粗い写真→くっきりの差がブレに見える）
+  let fin=false;const end=()=>{if(fin)return;fin=true;Promise.resolve(hold).then(()=>{done&&done();requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition='opacity .2s ease';im.style.opacity='0';setTimeout(()=>im.remove(),220)}))})};
   im.addEventListener('transitionend',end);setTimeout(end,600);
 }
 function fitRect(ratio){   // 拡大表示で写真が収まる位置
