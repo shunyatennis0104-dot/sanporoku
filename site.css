@@ -288,7 +288,8 @@ img.fade.ok{opacity:1}
 /* 「すべて」の時の年ごとのカルーセル（横へ流れ続ける） */
 .mq{overflow:hidden;margin:0 0 -10px;padding-bottom:10px;transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
 .mqt{display:flex;width:max-content;gap:clamp(16px,2.4vw,28px)}
-.mqt .card{flex:none;width:clamp(220px,22vw,290px)}
+.mqt .card{flex:none;width:clamp(280px,30vw,400px)}
+.mqt .card .t,.mqt .card .s{display:none}   /* 「すべて」の流れる列は写真だけ（山名・日付・標高は出さない） */
 .mqt.run{animation:mqRun linear infinite;will-change:transform}
 @keyframes mqRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1 * var(--mqw)),0,0)}}
 .mq.hold .mqt{animation-play-state:paused}
@@ -296,6 +297,24 @@ img.fade.ok{opacity:1}
 .mq.pre.in{opacity:1;transform:none}
 .cards{transition:opacity .4s ease}
 .mq.enter,.cards.enter{opacity:0}
-@media(max-width:560px){.mqt{gap:12px}.mqt .card{width:44vw}}
+@media(max-width:560px){.mqt{gap:12px}.mqt .card{width:64vw}}
 @media (hover:hover){.mq:hover .mqt{animation-play-state:paused}}   /* PC：マウスを乗せている間は止まる */
 @media (prefers-reduced-motion:reduce){.mq{overflow-x:auto;scrollbar-width:none}.mqt.run{animation:none}}
+
+/* スマホで押した時に出る灰色の影（タップハイライト）を消す：開いた先の写真が一瞬暗く見えるのを防ぐ */
+.card,.masonry button,.years button,.back{-webkit-tap-highlight-color:transparent}
+
+/* 山が1種類だけの年：流さず、そのまま並べる（同じ山の記録が多くて入りきらない時は指で横にスクロール） */
+.mq.still{overflow-x:auto;scrollbar-width:none}
+.mq.still::-webkit-scrollbar{display:none}
+
+/* 案1：真ん中の列だけ流れる。止まっている列は位置をそのまま保つ */
+.mqt.run{animation-play-state:paused}
+.mq.live .mqt.run{animation-play-state:running}
+.mq.live.hold .mqt.run{animation-play-state:paused}
+@media (hover:hover){.mq.live:hover .mqt.run{animation-play-state:paused}}
+
+/* 上の「山歩録 さんぽろく」の帯を外したので、地図の上に少しだけ余白 */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mapsec{padding-top:clamp(12px,2vw,24px)}
+@media(max-width:700px){.mapsec{padding-top:8px}}

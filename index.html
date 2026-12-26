@@ -22,11 +22,7 @@
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <div class="logo">山歩録<small>さんぽろく</small></div>
-  </div>
-</header>
+<h1 class="sr">山歩録</h1>   <!-- 画面には出さない。読み上げと検索のための見出し -->
 
 <main id="photos">
   <section class="mapsec">
@@ -258,11 +254,12 @@ function render(){
   const loop=year==='all'&&!q.trim();   // 「すべて」で検索していない時だけ、年ごとに横へ流す
   const modeChanged=before&&loopMode!==loop;loopMode=loop;
   const sorted=[...vis].sort((a,b)=>b.date.localeCompare(a.date));let h='',cy='',open=false;
+  const kinds={};sorted.forEach(t=>{const y=t.date.slice(0,4);(kinds[y]=kinds[y]||new Set()).add(keyOf(t.mountain))});   // 年ごとの山の種類の数
   for(const t of sorted){
     const y=t.date.slice(0,4);
-    if(y!==cy){if(open)h+=loop?'</div></div>':'</div>';cy=y;open=true;h+=`<h3 class="yr">${esc(y)}</h3>`+(loop?'<div class="mq"><div class="cards mqt">':'<div class="cards">')}
+    if(y!==cy){if(open)h+=loop?'</div></div>':'</div>';cy=y;open=true;h+=`<h3 class="yr">${esc(y)}</h3>`+(loop?`<div class="mq${kinds[y].size<2?' still':''}"><div class="cards mqt">`:'<div class="cards">')}   // 山が1種類だけの年は流さない
     const ims=(t.media||[]).filter(m=>m.type==='image'),c=ims[0],c2=!touch&&ims[1];   // 2枚目はマウスを乗せた時のワイプ用（スマホでは読み込まない）
-    h+=`<button class="card" data-k="${esc(keyOf(t.mountain))}" data-t="${esc(t.id)}"><span class="ph${c2?' wipe':''}">${c?(c2?`<img class="b fade" src="${esc(thumb(c2))}" alt="" loading="lazy">`:'')+`<img class="${c2?'a ':''}fade" src="${esc(thumb(c))}" alt="" loading="lazy">`:`<span class="nophoto">${MT}</span>`}</span><span class="t"><span class="h">${esc(t.mountain)}</span><span class="d">${esc(t.date.replace(/-/g,'.'))}</span></span><span class="s">${esc([t.pref,elevTxt(t.elev)].filter(Boolean).join('　'))}</span></button>`;
+    h+=`<button class="card" data-k="${esc(keyOf(t.mountain))}" data-t="${esc(t.id)}"${loop?` aria-label="${esc(t.mountain)} ${esc(t.date.replace(/-/g,'.'))}"`:''}><span class="ph${c2?' wipe':''}">${c?(c2?`<img class="b fade" src="${esc(thumb(c2))}" alt="" loading="lazy">`:'')+`<img class="${c2?'a ':''}fade" src="${esc(thumb(c))}" alt="" loading="lazy">`:`<span class="nophoto">${MT}</span>`}</span><span class="t"><span class="h">${esc(t.mountain)}</span><span class="d">${esc(t.date.replace(/-/g,'.'))}</span></span><span class="s">${esc([t.pref,elevTxt(t.elev)].filter(Boolean).join('　'))}</span></button>`;
   }
   if(open)h+=loop?'</div></div>':'</div>';
   el.innerHTML=h;markLoaded(el);el.classList.toggle('looping',loop);
@@ -277,7 +274,7 @@ function setupLoops(){
   loopW=$('content').clientWidth;
   document.querySelectorAll('#content .mq').forEach(mq=>{
     const tr=mq.querySelector('.mqt');tr.querySelectorAll('.clone').forEach(c=>c.remove());tr.style.removeProperty('--mqw');tr.classList.remove('run');
-    if(calm)return;   // 動きを減らす設定：流さず、指で横にスクロールできる並びのまま
+    if(calm||mq.classList.contains('still'))return;   // 動きを減らす設定・山が1種類の年：流さない   // 動きを減らす設定：流さず、指で横にスクロールできる並びのまま
     const base=[...tr.children];if(!base.length)return;
     const unit=()=>tr.lastElementChild.getBoundingClientRect().right-tr.firstElementChild.getBoundingClientRect().left;
     const mk=c=>{const n=c.cloneNode(true);n.classList.add('clone');n.classList.remove('pre','in');n.style.transitionDelay='';n.setAttribute('aria-hidden','true');n.tabIndex=-1;return n};
@@ -288,7 +285,18 @@ function setupLoops(){
     tr.style.setProperty('--mqw',w+'px');tr.style.animationDuration=(w/(touch?30:40))+'s';   // 1秒に40px（スマホは30px）
     tr.classList.add('run');
   });
+  pickLive();
 }
+// 案1：流すのは、画面の真ん中に一番近い年の列だけ（ほかの列はその場で止まって待つ）
+let liveRaf=0;
+function pickLive(){
+  liveRaf=0;const rows=[...document.querySelectorAll('#content .mq')];if(!rows.length)return;   // 止まる年（山が1種類）が真ん中の時は、どの列も流さない
+  const mid=innerHeight/2;let best=null,bd=Infinity;
+  rows.forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=m}});
+  rows.forEach(m=>m.classList.toggle('live',m===best));
+}
+addEventListener('scroll',()=>{if(loopMode&&!liveRaf)liveRaf=requestAnimationFrame(pickLive)},{passive:true});
+addEventListener('resize',()=>{if(loopMode&&!liveRaf)liveRaf=requestAnimationFrame(pickLive)});
 let loopRz=0;addEventListener('resize',()=>{clearTimeout(loopRz);loopRz=setTimeout(()=>{if(loopMode&&Math.abs($('content').clientWidth-loopW)>2)setupLoops()},200)});
 // スマホ：指で押さえている間だけ止める
 document.addEventListener('touchstart',e=>{const m=e.target.closest('.mq');if(m)m.classList.add('hold')},{passive:true});
@@ -325,7 +333,8 @@ function openMt(key,tripId){
   if(location.hash!==h){location.hash=h;pushed=true}
 }
 // J. 山のページの写真：画面に入ったものから上の順に0.05秒ずつずらしてふわっと出す
-const tileIO=('IntersectionObserver' in window)&&!calm?new IntersectionObserver(es=>{
+// スマホでは使わない（iPhoneのSafariは、段組みの写真に動きを付けると、最初の1枚が一瞬暗く描かれることがあるため）
+const tileIO=('IntersectionObserver' in window)&&!calm&&!touch?new IntersectionObserver(es=>{
   es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((e,k)=>{
     const c=e.target;tileIO.unobserve(c);const d=Math.min(k*.05,.6);c.style.transitionDelay=d+'s';c.classList.add('in');
     setTimeout(()=>{c.style.transitionDelay='';c.classList.remove('pre','in')},600+d*1000);
