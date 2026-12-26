@@ -42,8 +42,7 @@ img{display:block;max-width:100%}
 @media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
 .card{display:grid;text-align:left;gap:10px;width:100%}
 .card .ph{aspect-ratio:4/5;background:var(--mist);overflow:hidden;border-radius:2px;position:relative}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover .ph img{transform:scale(1.025)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
 .card .nophoto{position:absolute;inset:0;display:grid;place-items:center}
 .card .nophoto svg{width:42%;opacity:.9}
 .card .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -80,7 +79,7 @@ img{display:block;max-width:100%}
 .leaflet-tooltip.tip .go{display:block;margin-top:6px;padding:7px 12px;border-radius:14px;background:var(--ink);color:#fff;font:500 12px/1 var(--gothic);text-align:center;cursor:pointer}
 
 /* 山のページ */
-.page{position:fixed;inset:0;z-index:100;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(24px);opacity:0;transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .24s}
+.page{position:fixed;inset:0;z-index:100;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(48px);opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s ease}
 .page.open{transform:none;opacity:1}
 .ph-bar{position:sticky;top:0;z-index:2;background:#fff}
 .ph-bar .wrap{display:flex;align-items:center;gap:14px;height:60px}
@@ -149,3 +148,145 @@ img{display:block;max-width:100%}
 /* 地図：クリック前にスクロールしたとき一度だけ出る案内 */
 .mtip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:600;margin:0;padding:10px 18px;border-radius:22px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
 .mtip.on{opacity:1}
+
+/* =========================================================
+   動き（レイアウト・色・文字は変えない）
+   ========================================================= */
+
+/* 一覧のカード：画面に入ったら下から順に（JSで1枚0.05秒ずつずらす） */
+.card{transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.card.pre{opacity:0;transform:translateY(24px)}
+.card.pre.in{opacity:1;transform:none}
+
+/* 地図のピン：最初の表示で上から落ち、着地で軽く弾む */
+.pin.drop svg{animation:pinDrop .55s cubic-bezier(.22,1,.36,1) var(--d,0s) both;transform-origin:50% 100%}
+@keyframes pinDrop{
+  0%{transform:translateY(-48px);opacity:0}
+  55%{transform:translateY(0);opacity:1}
+  72%{transform:translateY(-7px)}
+  86%{transform:translateY(0) scaleY(.94)}
+  100%{transform:none}
+}
+
+/* 「一覧」に戻るボタン：矢印2枚（HVR-07 用） */
+.back .ar{position:relative;display:inline-block;width:20px;height:20px;overflow:hidden}
+.back .ar svg{position:absolute;left:0;top:0}
+.back .ar .a2{transform:translateX(150%)}
+
+/* 「地図で見る」ボタン：背景が満ちる（HVR-02 用の下地） */
+.ph-bar .onmap{position:relative;overflow:hidden;isolation:isolate}
+.ph-bar .onmap::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);z-index:-1}
+
+/* 写真の拡大表示：開く時はタップした写真の位置から、閉じる時はそこへ */
+.lb{transition:background-color .4s ease}
+.lb.opening,.lb.closing{background-color:rgba(0,0,0,0)}
+.lb .lbh,.lb .lbn,.lb .lbc,.lb .lbs{transition:opacity .4s ease}
+.lb.opening .lbh,.lb.opening .lbn,.lb.opening .lbc,.lb.closing .lbh,.lb.closing .lbn,.lb.closing .lbc{opacity:0}
+.lb.opening .lbs,.lb.closing .lbs{opacity:0}
+.lb.flying .lbs{visibility:hidden}
+.lbfly{position:fixed;z-index:210;margin:0;transform-origin:0 0;object-fit:cover;pointer-events:none;will-change:transform}
+
+/* ---------- ホバー（マウスのある端末だけ） ---------- */
+@media (hover:hover){
+  /* HVR-05 画像ズーム：枠は固定、写真だけ拡大 */
+  .card .ph:not(.wipe) img{transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+  .card:hover .ph:not(.wipe) img{transform:scale(1.09)}
+
+  /* HVR-59 2枚目へのワイプ：写真が2枚以上ある山行は、表紙を払って2枚目を見せる */
+  .card .ph.wipe .a{transition:clip-path .6s cubic-bezier(.76,0,.24,1),opacity .4s ease}
+  .card:hover .ph.wipe .a{clip-path:inset(0 0 0 100%)}
+
+  /* HVR-06 カードの浮き上がり：移動と影をセットで */
+  .card .ph{transition:box-shadow .4s}
+  .card:hover{transform:translateY(-7px)}
+  .card:hover .ph{box-shadow:0 20px 40px -12px rgba(0,0,0,.45)}
+
+  /* HVR-09 ホバーしていないカードを少し沈める */
+  #content:has(.card:hover) .card:not(:hover){opacity:.55}
+  .card:not(.pre){transition:opacity .35s,transform .4s cubic-bezier(.22,1,.36,1)}
+
+  /* HVR-04 年の絞り込み：色の反転 */
+
+  /* HVR-07 矢印の送り出し（左向き）：今の矢印が左へ抜け、右から次が入る */
+  .back .ar svg{transition:transform .5s cubic-bezier(.76,0,.24,1)}
+  .back:hover .ar .a1{transform:translateX(-150%)}
+  .back:hover .ar .a2{transform:translateX(0)}
+
+  /* HVR-02 背景が満ちる */
+  .ph-bar .onmap{transition:color .45s cubic-bezier(.76,0,.24,1)}
+  .ph-bar .onmap::before{transition:transform .5s cubic-bezier(.76,0,.24,1)}
+  .ph-bar .onmap:hover{color:#fff}
+  .ph-bar .onmap:hover::before{transform:translateY(0)}
+}
+
+/* 「動きを減らす」設定の人には、出し方の動きも止める */
+@media (prefers-reduced-motion:reduce){
+  .card.pre{opacity:1;transform:none}
+  .pin.drop svg{animation:none}
+  .page{transform:none}
+}
+
+/* 写真：読み込みが終わったらふわっと表示 */
+img.fade{opacity:0;transition:opacity .4s ease}
+img.fade.ok{opacity:1}
+
+/* カードの2枚目（ワイプ用）：2枚を重ねる */
+.card .ph.wipe img{position:absolute;inset:0}
+.card .ph.wipe .a{clip-path:inset(0 0 0 0)}
+
+/* 写真表示：下に引っぱって閉じる */
+.lbs{touch-action:pan-x}
+.lb.dragging .lbh,.lb.dragging .lbn,.lb.dragging .lbc{opacity:0}
+
+
+/* ⑦ 年の見出しの線：画面に入ったら左から右へ描く（線そのものは今と同じ位置・太さ・色） */
+.yr{position:relative;border-bottom-color:transparent}
+.yr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform-origin:left center}
+.yr.pre::after{transform:scaleX(0)}
+.yr.pre.in::after{transform:scaleX(1);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+
+/* ⑥ 絞り込み・検索で並び替わる */
+.card.enter,.yr.enter{opacity:0}
+.yr{transition:opacity .4s ease}
+.leave{position:absolute;z-index:5;margin:0;pointer-events:none;transition:opacity .3s ease}
+.leave.gone{opacity:0}
+
+/* G. 年ボタン：黒い丸が滑る（JSが動く時だけ。ボタン自身の黒は消して丸に任せる） */
+.years{position:relative}
+.years button{position:relative;z-index:1}
+.ypill{position:absolute;left:0;top:0;height:36px;border-radius:18px;background:var(--ink);z-index:0;pointer-events:none;transition:left .4s cubic-bezier(.22,1,.36,1),width .4s cubic-bezier(.22,1,.36,1)}
+.ypill.still{transition:none}
+.years.pilled button[aria-pressed=true]{background:transparent}
+
+/* H. 絞り込みの対象外のピン：薄いグレーで残す */
+.pin div{transition:transform .18s,opacity .4s ease,filter .4s ease}
+.pin.dim div{opacity:.35;filter:grayscale(1)}
+
+/* I. 検索欄：押すと黒い線が左から右へ伸びる */
+.q::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.q:focus-within::after{transform:scaleX(1)}
+.q input:focus{border-color:var(--line)}
+
+/* J. 山のページの写真が順に出る */
+.masonry>button{transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.masonry>button.pre{opacity:0;transform:translateY(16px)}
+.masonry>button.pre.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){.ypill,.pin div,.q::after,.masonry>button{transition:none}}
+.years button{transition:color .4s ease}
+.pin.dim:hover div,.pin.dim.hot div{opacity:.8;filter:none}
+
+/* HVR-56 隣が避ける：年ボタン（PCのみ・動きを減らす設定では出さない）
+   乗せたボタンが1.22倍になり、右側のボタンは右へ、左側のボタンは左へ14px避ける。黒い丸も選んでいるボタンと一緒に動く */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .years{padding:6px 16px 10px;margin:-6px -16px 0;width:calc(100% + 32px)}   /* 大きくなった分が切れないよう余白を広げ、その分だけ外側へずらして位置は今のまま */
+  .ypill{top:6px;translate:0 0;scale:1;transition:left .4s cubic-bezier(.22,1,.36,1),width .4s cubic-bezier(.22,1,.36,1),translate .5s cubic-bezier(.22,1,.36,1),scale .5s cubic-bezier(.22,1,.36,1)}
+  .years button{transition:transform .5s cubic-bezier(.22,1,.36,1),color .4s ease}
+  .years button:hover{transform:scale(1.22);color:var(--ink)}
+  .years button[aria-pressed=true]:hover{color:#fff}
+  .years button:hover~button{transform:translateX(14px)}
+  .years button:has(~button:hover){transform:translateX(-14px)}
+  .years:has(button[aria-pressed=true]:hover) .ypill{scale:1.22}
+  .years:has(button:hover~button[aria-pressed=true]) .ypill{translate:14px 0}
+  .years:has(button[aria-pressed=true]~button:hover) .ypill{translate:-14px 0}
+}
