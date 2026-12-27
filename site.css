@@ -285,36 +285,59 @@ img.fade.ok{opacity:1}
   .years:has(button[aria-pressed=true]~button:hover) .ypill{translate:-14px 0}
 }
 
-/* 「すべて」の時の年ごとのカルーセル（横へ流れ続ける） */
-.mq{overflow:hidden;margin:0 0 -10px;padding-bottom:10px;transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-.mqt{display:flex;width:max-content;gap:clamp(16px,2.4vw,28px)}
-.mqt .card{flex:none;width:clamp(280px,30vw,400px)}
-.mqt .card .t,.mqt .card .s{display:none}   /* 「すべて」の流れる列は写真だけ（山名・日付・標高は出さない） */
-.mqt.run{animation:mqRun linear infinite;will-change:transform}
-@keyframes mqRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1 * var(--mqw)),0,0)}}
-.mq.hold .mqt{animation-play-state:paused}
-.mq.pre{opacity:0;transform:translateY(16px)}
-.mq.pre.in{opacity:1;transform:none}
+/* 「すべて」の時の写真の壁：ランダムに並んだ写真が、列ごとに上・下へ交互にゆっくり流れる */
+.wall{display:flex;gap:clamp(8px,1.2vw,16px);height:min(86vh,980px);overflow:hidden;margin-top:18px;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.wcol{flex:1;min-width:0}
+.wtr{display:flex;flex-direction:column;gap:clamp(8px,1.2vw,16px)}
+.wt{display:block;width:100%;padding:0;background:var(--mist);border-radius:2px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.wt img{display:block;width:100%;height:auto}
+.wtr.run{will-change:transform;animation:wallUp linear infinite;animation-play-state:paused}
+.down .wtr.run{animation-name:wallDown}
+@keyframes wallUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(-1 * var(--wd)),0)}}
+@keyframes wallDown{from{transform:translate3d(0,calc(-1 * var(--wd)),0)}to{transform:translate3d(0,0,0)}}
+.wall.live .wtr.run{animation-play-state:running}
+.wall.live.hold .wtr.run{animation-play-state:paused}
+.wall.pre{opacity:0;transform:translateY(16px)}
+.wall.pre.in{opacity:1;transform:none}
 .cards{transition:opacity .4s ease}
-.mq.enter,.cards.enter{opacity:0}
-@media(max-width:560px){.mqt{gap:12px}.mqt .card{width:64vw}}
-@media (hover:hover){.mq:hover .mqt{animation-play-state:paused}}   /* PC：マウスを乗せている間は止まる */
-@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto;scrollbar-width:none}.mqt.run{animation:none}}
+.wall.enter,.cards.enter{opacity:0}
+@media(max-width:560px){.wall{height:78vh;margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.wall{height:auto}.wtr.run{animation:none}}
 
 /* スマホで押した時に出る灰色の影（タップハイライト）を消す：開いた先の写真が一瞬暗く見えるのを防ぐ */
 .card,.masonry button,.years button,.back{-webkit-tap-highlight-color:transparent}
 
-/* 山が1種類だけの年：流さず、そのまま並べる（同じ山の記録が多くて入りきらない時は指で横にスクロール） */
-.mq.still{overflow-x:auto;scrollbar-width:none}
-.mq.still::-webkit-scrollbar{display:none}
 
-/* 案1：真ん中の列だけ流れる。止まっている列は位置をそのまま保つ */
-.mqt.run{animation-play-state:paused}
-.mq.live .mqt.run{animation-play-state:running}
-.mq.live.hold .mqt.run{animation-play-state:paused}
-@media (hover:hover){.mq.live:hover .mqt.run{animation-play-state:paused}}
 
 /* 上の「山歩録 さんぽろく」の帯を外したので、地図の上に少しだけ余白 */
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mapsec{padding-top:clamp(12px,2vw,24px)}
 @media(max-width:700px){.mapsec{padding-top:8px}}
+
+/* 写真の壁：並べ終わるまで見せない（並び替えでガタッと動くのを見せない） */
+.wall.wait{opacity:0}
+
+/* 山のページの地図：写真の下、ページの最後に。日本全体に、この山のピンだけ */
+.pmap[hidden]{display:none}
+#pMapC{height:clamp(320px,44vw,540px);margin-top:clamp(40px,6vw,72px);background:#fff}   /* 区切り線はなくし、余白で区切る */
+@media(max-width:700px){#pMapC{height:auto;aspect-ratio:1/1}}
+
+/* 山のページの地図のピン：画面に入ったら上から落ちて、軽く弾む */
+.pin.pwait svg{opacity:0}
+.pin.pdrop svg{animation:pinFall .6s linear both;transform-origin:50% 100%}
+@keyframes pinFall{   /* 地図の上の外から、だんだん速く落ちてきて、着地で2回小さく弾む */
+  0%{transform:translateY(-280px);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  8%{opacity:1}
+  58%{transform:translateY(0) scaleY(1);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  64%{transform:translateY(0) scaleY(.86)}
+  76%{transform:translateY(-16px) scaleY(1.02);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  88%{transform:translateY(0) scaleY(.95)}
+  94%{transform:translateY(-4px)}
+  100%{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.pin.pwait svg{opacity:1}.pin.pdrop svg{animation:none}}
+
+/* 山のページの地図：ピンが落ちた県が、じわっと濃くなる */
+#pMapC .pf{transition:fill .5s ease}
+@media (prefers-reduced-motion:reduce){#pMapC .pf{transition:none}}
