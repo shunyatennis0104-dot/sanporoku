@@ -363,12 +363,13 @@ function openMt(key,tripId){
   watchTiles();
   closeTips();initView();   // 写真に移ったら地図は標準（日本全体）に戻す
   const p=$('page');p.classList.remove('open');p.hidden=false;void p.offsetHeight;document.body.style.overflow='hidden';   // 一度描画してから開く（下からせり上がる動きのため）
+  pageOpenedAt=performance.now();
   requestAnimationFrame(()=>{p.classList.add('open');p.scrollTop=0;if(g.lat!=null)showPMap(g)});
   const h='#'+encodeURIComponent(key);
   if(location.hash!==h){location.hash=h;pushed=true}
 }
 // 山のページの地図：日本全体に、この山のピンだけを刺す（動かさない地図）
-let pmap=null,pmk=null;
+let pmap=null,pmk=null,pageOpenedAt=0;
 let pland=null,pcode=0;
 function addLand(m){if(!jpTopo)return;pland=L.geoJSON(topojson.feature(jpTopo,jpTopo.objects.p),{interactive:false,style:{fillColor:'#ececec',fillOpacity:1,color:'#fff',weight:1,className:'pf'}}).addTo(m).bringToBack();paintPref(false)}
 // ピンが落ちた県だけ、少し濃いグレーにする（0.5秒でじわっと）
@@ -390,8 +391,8 @@ function showPMap(g){
 // 地図が画面に入ったら、ピンが上から落ちてきて軽く弾む（0.55秒）
 const pdropIO=('IntersectionObserver' in window)&&!calm?new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting||!pmk||!pmk._icon)return;pdropIO.unobserve(e.target);
-  const ic=pmk._icon;ic.classList.remove('pwait');ic.classList.add('pdrop');
-  setTimeout(()=>paintPref(true),340);   // ピンが着地した瞬間に、その県が濃くなる
+  const ic=pmk._icon,wait=Math.max(0,540-(performance.now()-pageOpenedAt));   // ページがせり上がっている最中なら、開き終わるのを待ってから落とす
+  setTimeout(()=>{ic.classList.remove('pwait');ic.classList.add('pdrop');setTimeout(()=>paintPref(true),340)},wait);   // ピンが着地した瞬間に、その県が濃くなる
 }),{root:$('page'),threshold:.45}):null;
 addEventListener('resize',()=>{if(pmap&&!$('page').hidden&&curKey){const g=mountains(trips).find(x=>x.key===curKey);if(g&&g.lat!=null)showPMap(g)}});
 
