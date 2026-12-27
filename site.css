@@ -341,3 +341,27 @@ img.fade.ok{opacity:1}
 /* 山のページの地図：ピンが落ちた県が、じわっと濃くなる */
 #pMapC .pf{transition:fill .5s ease}
 @media (prefers-reduced-motion:reduce){#pMapC .pf{transition:none}}
+
+/* 「すべて」の写真の壁のときは、下の余白をなくして壁を画面の一番下まで続ける */
+#content.looping{padding-bottom:0}
+
+/* 地方メニュー（地図の左上に常に表示） */
+.rmenu{position:absolute;left:0;top:0;z-index:700}
+.rlist{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px;background:rgba(255,255,255,.88);border-radius:20px}   /* 地方に寄って地図が広がっても文字が読めるよう、白い下地 */
+.rlist button{height:34px;padding:0 14px;border-radius:17px;font-size:13.5px;color:var(--stone);text-align:left;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .3s ease,background .3s ease}
+.rlist button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media (hover:hover){.rlist button:not([aria-pressed=true]):hover{color:var(--ink)}}
+@media(max-width:700px){.rmenu{left:var(--gut);top:4px}.rlist{gap:0;padding:4px;border-radius:16px}.rlist button{height:28px;padding:0 10px;border-radius:14px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.rlist button{transition:none}}
+
+/* 地方を選んだ時：見出し（地方名と×）と、その地方の山の名前 */
+.rmenu{bottom:0;pointer-events:none}
+.rlist{pointer-events:auto;max-height:100%;overflow-y:auto;scrollbar-width:none;transition:opacity .3s ease}
+.rlist::-webkit-scrollbar{display:none}
+.rlist.swap{opacity:0}
+.rlist .rhead{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:600;margin-bottom:4px}
+.rlist .rhead svg{width:14px;height:14px}
+.rlist .rmt{color:var(--ink)}
+.rnone{padding:4px 14px;font-size:12px;color:var(--stone)}
+@media (hover:hover){.rlist .rmt:hover{color:var(--ink);background:var(--mist)}}
+@media(max-width:700px){.rlist .rhead svg{width:12px;height:12px}.rlist .rhead{margin-bottom:2px}.rnone{padding:4px 10px;font-size:11px}}

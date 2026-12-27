@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="site.css?v=20261227k">
+<link rel="stylesheet" href="site.css?v=20261227r">
 </head>
 <body>
 
@@ -28,6 +28,7 @@
   <section class="mapsec">
     <div class="mapbox" id="mapbox">
       <div id="map" aria-label="登った山の地図"></div>
+      <nav class="rmenu" id="rmenu" aria-label="地方を選ぶ"><div class="rlist" id="rlist"></div></nav>
       <p class="mtip" id="mtip" aria-hidden="true">クリックするとスクロールで拡大・縮小できます</p>
     </div>
   </section>
@@ -170,7 +171,7 @@ const JP=[[30.2,129.4],[45.5,145.8]];map.fitBounds(JP,{padding:[6,6]});   // 屋
 const pinLayer=L.layerGroup().addTo(map),markers=new Map();
 let jpTopo=null;
 fetch('japan.json').then(r=>r.json()).then(t=>{
-  jpTopo=t;if(pmap)addLand(pmap);
+  jpTopo=t;if(pmap)addLand(pmap);if(Y.setJapan)Y.setJapan(topojson.feature(t,t.objects.p));buildRegions();
   L.geoJSON(topojson.feature(t,t.objects.p),{interactive:false,style:{fillColor:'#ececec',fillOpacity:1,color:'#fff',weight:1}}).addTo(map).bringToBack();
 }).catch(()=>{});
 // H. 絞り込みの対象外のピンは消さず、薄いグレーで残す（同じ山の組なら描き直さず、色だけを0.4秒で変える）
@@ -209,16 +210,34 @@ function showTip(k){
   tipKey=k;heat(k);
 }
 map.on('click',()=>{if(touch&&tipKey)closeTips()});
-function fitPins(){const pts=[...markers].filter(([k])=>visKeys.has(k)).map(([,x])=>x.getLatLng());if(pts.length>1)map.fitBounds(pts,{padding:[50,50],maxZoom:8});else if(pts.length)map.setView(pts[0],8);else map.fitBounds(jpBounds(),JPPAD)}
+function fitPins(){const pts=[...markers].filter(([k])=>visKeys.has(k)).map(([,x])=>x.getLatLng());if(pts.length>1)smoothFit(pts,{padding:[50,50],maxZoom:8});else if(pts.length)smoothFit([pts[0],pts[0]],{maxZoom:8});else smoothFit(jpBounds(),JPPAD)}
 // 最初の表示：日本全体を地図いっぱいに
 // 標準の表示（日本全体）。これより小さくは縮小しない
 function jpBounds(){const b=L.latLngBounds(JP);markers.forEach(m=>b.extend(m.getLatLng()));return b}
 const JPPAD={paddingTopLeft:[8,44],paddingBottomRight:[8,8]};   // 上はピンの高さ（40px）分あける
+// 地図をなめらかに、ぼやけずに寄せる（0.6秒）。Leaflet ふつうの拡大は、描いた地図を画像のように引き伸ばすので途中がぼやける。
+// ここでは毎フレーム、その倍率で地図を描き直しながら寄せる
+let sfRaf=0,sfSnap=null;
+function sfStop(){if(sfRaf){cancelAnimationFrame(sfRaf);sfRaf=0}if(sfSnap!==null){map.options.zoomSnap=sfSnap;sfSnap=null}}
+function smoothFit(b,opt){
+  sfStop();
+  const t=map._getBoundsCenterZoom(L.latLngBounds(b),opt||{});
+  if(calm||!isFinite(t.zoom)){map.setView(t.center,isFinite(t.zoom)?t.zoom:map.getZoom(),{animate:false});return}
+  const z0=map.getZoom(),c0=map.getCenter(),D=600,st=performance.now(),ease=k=>1-Math.pow(1-k,3);
+  sfSnap=map.options.zoomSnap;map.options.zoomSnap=0;   // 途中の倍率を細かく
+  const step=now=>{
+    const k=Math.min(1,(now-st)/D),e=ease(k);
+    map.setView([c0.lat+(t.center.lat-c0.lat)*e,c0.lng+(t.center.lng-c0.lng)*e],z0+(t.zoom-z0)*e,{animate:false});
+    if(k<1)sfRaf=requestAnimationFrame(step);else{sfRaf=0;map.options.zoomSnap=sfSnap;sfSnap=null}
+  };
+  sfRaf=requestAnimationFrame(step);
+}
+['mousedown','touchstart','wheel'].forEach(ev=>mc.addEventListener(ev,sfStop,{passive:true}));   // 寄っている途中に地図を触ったら止める
 function initView(){map.setMinZoom(0);map.fitBounds(jpBounds(),{...JPPAD,animate:false});map.setMinZoom(map.getZoom())}
 let rv=0;addEventListener('resize',()=>{clearTimeout(rv);rv=setTimeout(()=>{const atMin=map.getZoom()<=map.getMinZoom()+.01;map.invalidateSize();if(atMin)initView();else{const z=map.getZoom();map.setMinZoom(0);const c=map.getCenter();map.fitBounds(jpBounds(),{...JPPAD,animate:false});const m=map.getZoom();map.setMinZoom(m);map.setView(c,Math.max(z,m),{animate:false})}},200)});
 let hot=null;
 function heat(k){if(hot===k)return;const o=markers.get(hot);if(o&&o._icon)o._icon.classList.remove('hot'),o.setZIndexOffset(o._z||0);hot=k;const m=markers.get(k);if(m&&m._icon){m._icon.classList.add('hot');m.setZIndexOffset(1000)}}
-document.addEventListener('mouseover',e=>{const c=e.target.closest('.card,.wt');heat(c?c.dataset.k:null)});
+document.addEventListener('mouseover',e=>{const c=e.target.closest('.card,.wt,.rmt');heat(c?c.dataset.k:null)});
 
 /* ---------- 絞り込み ---------- */
 function matches(t){
@@ -335,6 +354,35 @@ let wallRz=0;addEventListener('resize',()=>{clearTimeout(wallRz);wallRz=setTimeo
 // スマホ：指で押さえている間だけ止める
 document.addEventListener('touchstart',e=>{const m=e.target.closest('.wall');if(m)m.classList.add('hold')},{passive:true});
 ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>document.querySelectorAll('.wall.hold').forEach(m=>m.classList.remove('hold')),{passive:true}));
+
+// 地方メニュー：地図の左上の ≡ から地方を選ぶと、その地方だけが映るように地図が寄る
+// 地方ごとの範囲は本土で決める（東京都の小笠原諸島や沖縄の離島まで入れると、地方が小さくしか映らないため）
+const REGIONS=[['all','全国'],['hk','北海道',[[41.3,139.3],[45.6,145.9]]],['th','東北',[[36.8,139.1],[41.6,142.1]]],['kt','関東',[[34.85,138.4],[37.2,140.9]]],
+  ['cb','中部',[[34.55,135.9],[38.6,139.9]]],['kk','近畿',[[33.4,134.1],[35.8,136.9]]],['cg','中国',[[33.7,130.8],[35.7,134.5]]],['sk','四国',[[32.7,132.0],[34.5,134.8]]],['ks','九州・沖縄',[[30.2,129.5],[34.0,132.1]]]];
+const RCODES={hk:[1],th:[2,3,4,5,6,7],kt:[8,9,10,11,12,13,14],cb:[15,16,17,18,19,20,21,22,23],kk:[24,25,26,27,28,29,30],cg:[31,32,33,34,35],sk:[36,37,38,39],ks:[40,41,42,43,44,45,46,47]};   // 都道府県の番号（北から）
+let region='all';
+const prefCode=g=>{let c=Y.PREFS.indexOf(g.pref)+1;if(!c&&g.lat!=null&&Y.prefAt)c=Y.PREFS.indexOf(Y.prefAt(g.lat,g.lng))+1;return c};
+function buildRegions(){
+  const l=$('rlist');
+  if(region==='all'){
+    l.innerHTML=REGIONS.filter(r=>r[0]!=='all').map(([id,name])=>`<button data-r="${id}">${name}</button>`).join('');
+  }else{
+    // 地方を選んだ時：地方名を見出しにして、その地方でピンが刺さっている山を北から並べる（見出しを押すと地方の一覧に戻る）
+    const name=REGIONS.find(r=>r[0]===region)[1],codes=RCODES[region];
+    const ms=mountains(trips).filter(g=>g.lat!=null&&codes.includes(prefCode(g))).sort((a,b)=>b.lat-a.lat);
+    l.innerHTML=`<button class="rhead" data-r="all" aria-label="${name}を閉じて地方の一覧に戻る"><span>${name}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`
+      +(ms.length?ms.map(g=>`<button class="rmt" data-k="${esc(g.key)}">${esc(g.name)}</button>`).join(''):'<span class="rnone">まだ記録がありません</span>');
+  }
+  if(!calm){l.classList.add('swap');nf(()=>l.classList.remove('swap'))}   // 入れ替わる時はふわっと
+}
+function setRegion(id,move=true){
+  const changed=region!==id;region=id;
+  if(changed)buildRegions();
+  if(!move)return;
+  if(id==='all')smoothFit(jpBounds(),JPPAD);
+  else{const b=L.latLngBounds(REGIONS.find(r=>r[0]===id)[2]);markers.forEach((m,k)=>{const ll=m.getLatLng();if(id==='ks'&&ll.lat<30)b.extend(ll)});const lw=$('rmenu').offsetWidth;smoothFit(b,{paddingTopLeft:[lw+24,20],paddingBottomRight:[20,20]})}   // 左の一覧に隠れない範囲で寄る   // 沖縄の山を登録した時は沖縄まで入れる
+}
+$('rlist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;setRegion(b.dataset.r)};   // 山の名前を押した時は、ふつうのカードと同じくその山のページが開く   // 選んでいる地方をもう一度押すと、日本全体に戻る
 
 // G. 選んでいる年の黒い丸：前の位置から新しい位置へ0.4秒で滑る
 function placePill(from){
@@ -507,7 +555,7 @@ document.addEventListener('click',e=>{
   const tl=e.target.closest('[data-i]');if(tl){openLb(+tl.dataset.i);return}
   const k=e.target.closest('[data-k]');if(k)openMt(k.dataset.k,k.dataset.t);
 });
-$('years').onclick=e=>{const b=e.target.closest('[data-y]');if(b){year=b.dataset.y;render();if(year==='all')map.fitBounds(jpBounds(),JPPAD);else fitPins()}};   // 「すべて」は日本全体に戻す
+$('years').onclick=e=>{const b=e.target.closest('[data-y]');if(b){year=b.dataset.y;render();setRegion('all',false);if(year==='all')smoothFit(jpBounds(),JPPAD);else fitPins()}};   // 「すべて」は日本全体に戻す
 // 検索欄は外した（q はいつも空）
 
 
