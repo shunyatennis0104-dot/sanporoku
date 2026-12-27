@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="site.css?v=20261227s">
+<link rel="stylesheet" href="site.css?v=20261227t">
 </head>
 <body>
 
@@ -198,7 +198,7 @@ function drawPins(ms,vk){
   }
   if(drop&&map.getZoom()<=map.getMinZoom()+.01)initView();   // 最初の表示：全部のピンが入る範囲で地図を合わせる
 }
-function setDim(m,d){m._z=d?-500:0;if(m._icon)m._icon.classList.toggle('dim',d);if(hot===null||markers.get(hot)!==m)m.setZIndexOffset(m._z)}
+function setDim(m,d){if(typeof region!=='undefined'&&region!=='all')d=false;m._z=d?-500:0;if(m._icon)m._icon.classList.toggle('dim',d);if(hot===null||markers.get(hot)!==m)m.setZIndexOffset(m._z)}
 let tipKey=null,tipL=null;
 function closeTips(){if(tipL){map.removeLayer(tipL);tipL=null}markers.forEach(m=>m.closeTooltip());tipKey=null;heat(null)}
 // スマホ：山名と「写真を見る」を出す（もう一度ピンか「写真を見る」をタップで山のページへ）
@@ -385,7 +385,7 @@ function buildRegions(){
 }
 function setRegion(id,move=true){
   const changed=region!==id;region=id;
-  if(changed)buildRegions();
+  if(changed){buildRegions();markers.forEach((m,k)=>setDim(m,!visKeys.has(k)))}   // 地方を選ぶと全部赤、地方を閉じると年の絞り込みどおりに戻す
   if(!move)return;
   if(id==='all')smoothFit(jpBounds(),JPPAD);
   else{const b=L.latLngBounds(REGIONS.find(r=>r[0]===id)[2]);markers.forEach((m,k)=>{const ll=m.getLatLng();if(id==='ks'&&ll.lat<30)b.extend(ll)});const lw=$('rmenu').offsetWidth;smoothFit(b,{paddingTopLeft:[lw+24,20],paddingBottomRight:[20,20]})}   // 左の一覧に隠れない範囲で寄る   // 沖縄の山を登録した時は沖縄まで入れる
