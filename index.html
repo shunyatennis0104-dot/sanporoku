@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="site.css?v=20261227r">
+<link rel="stylesheet" href="site.css?v=20261227s">
 </head>
 <body>
 
@@ -233,7 +233,14 @@ function smoothFit(b,opt){
   sfRaf=requestAnimationFrame(step);
 }
 ['mousedown','touchstart','wheel'].forEach(ev=>mc.addEventListener(ev,sfStop,{passive:true}));   // 寄っている途中に地図を触ったら止める
-function initView(){map.setMinZoom(0);map.fitBounds(jpBounds(),{...JPPAD,animate:false});map.setMinZoom(map.getZoom())}
+function initView(){map.setMinZoom(0);map.fitBounds(jpBounds(),{...JPPAD,animate:false});map.setMinZoom(map.getZoom());placeRmenu()}
+// 地方の一覧の「北海道」の文字の上端を、日本全体を映した時の北海道の北の端（宗谷岬）の高さにそろえる
+function placeRmenu(){
+  const m=$('rmenu'),b=m&&m.querySelector('#rlist button');if(!b)return;
+  const v=map._getBoundsCenterZoom(jpBounds(),JPPAD),y=map.project([45.52,141.94],v.zoom).y-map.project(v.center,v.zoom).y+map.getSize().y/2;   // 日本全体を映した時の宗谷岬の高さ（今どこを映していても同じ位置）
+  const fs=parseFloat(getComputedStyle(b).fontSize),textTop=b.offsetTop+(b.offsetHeight-fs)/2;   // 一覧の上端から「北海道」の文字の上端まで
+  m.style.top=Math.max(4,Math.round(y-textTop))+'px';
+}
 let rv=0;addEventListener('resize',()=>{clearTimeout(rv);rv=setTimeout(()=>{const atMin=map.getZoom()<=map.getMinZoom()+.01;map.invalidateSize();if(atMin)initView();else{const z=map.getZoom();map.setMinZoom(0);const c=map.getCenter();map.fitBounds(jpBounds(),{...JPPAD,animate:false});const m=map.getZoom();map.setMinZoom(m);map.setView(c,Math.max(z,m),{animate:false})}},200)});
 let hot=null;
 function heat(k){if(hot===k)return;const o=markers.get(hot);if(o&&o._icon)o._icon.classList.remove('hot'),o.setZIndexOffset(o._z||0);hot=k;const m=markers.get(k);if(m&&m._icon){m._icon.classList.add('hot');m.setZIndexOffset(1000)}}
@@ -374,6 +381,7 @@ function buildRegions(){
       +(ms.length?ms.map(g=>`<button class="rmt" data-k="${esc(g.key)}">${esc(g.name)}</button>`).join(''):'<span class="rnone">まだ記録がありません</span>');
   }
   if(!calm){l.classList.add('swap');nf(()=>l.classList.remove('swap'))}   // 入れ替わる時はふわっと
+  if(region==='all')placeRmenu();
 }
 function setRegion(id,move=true){
   const changed=region!==id;region=id;
@@ -392,7 +400,7 @@ function placePill(from){
   if(from&&!calm&&(from.x!==to.x||from.w!==to.w)){pl.classList.add('still');set(from);void pl.offsetWidth;pl.classList.remove('still')}else{pl.classList.add('still');set(to);void pl.offsetWidth;pl.classList.remove('still');return}
   set(to);
 }
-if(document.fonts)document.fonts.ready.then(()=>placePill(null));
+if(document.fonts)document.fonts.ready.then(()=>{placePill(null);placeRmenu()});
 addEventListener('resize',()=>placePill(null));
 
 /* ---------- 山のページ ---------- */
