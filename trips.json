@@ -1,6 +1,119 @@
 {
- "updated": "2026-12-18T16:26:55.203Z",
+ "updated": "2026-12-27T09:16:42.751Z",
  "trips": [
+  {
+   "id": "t20261211ih4d",
+   "mountain": "天狗岳",
+   "date": "2026-12-11",
+   "lat": 35.28956,
+   "lng": 139.00497,
+   "pref": "神奈川県",
+   "elev": null,
+   "note": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-z4r1h.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-z4r1h_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-p3gt3.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-p3gt3_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-lfsi6.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-lfsi6_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-q7gxg.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-q7gxg_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-iqubh.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-iqubh_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-m5r37.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-m5r37_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-enj29.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-enj29_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-otzcx.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-otzcx_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-z3ccc.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-z3ccc_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-1qy8p.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-1qy8p_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-mi5qe.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-mi5qe_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-b3u8h.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-b3u8h_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-9pu8j.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-9pu8j_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-92i99.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-92i99_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-w76sz.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-w76sz_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-8uyzv.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-8uyzv_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-l0t69.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-l0t69_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-98p4b.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-98p4b_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-czjv8.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-czjv8_t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "photos/2026/2026-12-11-t20261211ih4d-42pl4.jpg",
+     "thumb": "photos/2026/2026-12-11-t20261211ih4d-42pl4_t.jpg"
+    }
+   ],
+   "youtube": []
+  },
   {
    "id": "t202611014rj4",
    "mountain": "谷川岳",
