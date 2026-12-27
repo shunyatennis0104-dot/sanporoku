@@ -365,3 +365,6 @@ img.fade.ok{opacity:1}
 .rnone{padding:4px 14px;font-size:12px;color:var(--stone)}
 @media (hover:hover){.rlist .rmt:hover{color:var(--ink);background:var(--mist)}}
 @media(max-width:700px){.rlist .rhead svg{width:12px;height:12px}.rlist .rhead{margin-bottom:2px}.rnone{padding:4px 10px;font-size:11px}}
+
+/* 一覧で選んでいる山 */
+.rlist .rmt[aria-pressed=true]{background:var(--mist);color:var(--ink);font-weight:600}
