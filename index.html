@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="site.css?v=20261230a">
+<link rel="stylesheet" href="site.css?v=20261230b">
 </head>
 <body>
 
@@ -264,7 +264,7 @@ const coverOf=g=>{for(const t of g.trips)for(const m of t.media||[])if(m.type===
 function tile(x,i,cls=''){
   if(x.yt)return `<button class="v ${cls}" data-i="${i}" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${YTPLAY}</button>`;
   if(x.m.type==='video')return `<button class="v ${cls}" data-i="${i}" aria-label="動画を再生"><video src="${esc(x.m.src)}#t=0.5" preload="metadata" muted playsinline></video>${PLAY}</button>`;
-  return `<button class="${cls}" data-i="${i}" aria-label="写真を開く"><img class="fade" src="${esc(thumb(x.m))}" alt="" loading="lazy"></button>`;
+  return `<button class="${cls}" data-i="${i}" aria-label="写真を開く"><img class="fade" src="${esc(thumb(x.m))}" alt=""></button>`;   // 縦横比を早く知るため、一覧用の小さい写真は最初から読み込む
 }
 
 /* ---------- 一覧 ---------- */
@@ -443,7 +443,7 @@ function openMt(key,tripId){
   closeTips();initView();   // 写真に移ったら地図は標準（日本全体）に戻す
   const p=$('page');p.classList.remove('open');p.hidden=false;void p.offsetHeight;document.body.style.overflow='hidden';   // 一度描画してから開く（下からせり上がる動きのため）
   pageOpenedAt=performance.now();
-  requestAnimationFrame(()=>{p.classList.add('open');p.scrollTop=0;if(g.lat!=null)showPMap(g)});
+  requestAnimationFrame(()=>{layoutGrids();p.classList.add('open');p.scrollTop=0;if(g.lat!=null)showPMap(g)});   // ページが見えて幅が決まってから並べる
   const h='#'+encodeURIComponent(key);
   if(location.hash!==h){location.hash=h;pushed=true}
 }
@@ -483,8 +483,30 @@ const tileIO=('IntersectionObserver' in window)&&!calm&&!touch?new IntersectionO
     setTimeout(()=>{c.style.transitionDelay='';c.classList.remove('pre','in')},600+d*1000);
   });
 },{root:$('page'),rootMargin:'0px 0px -4% 0px'}):null;
-// 写真が読み込まれたら、その写真の縦横比を枠に伝える（段の高さをそろえるため）
-function fitRatios(root){root.querySelectorAll('.masonry>button:not(.v) img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.parentNode.style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(4))};if(im.complete)set();else im.addEventListener('load',set,{once:true})})}
+// 山のページの写真を段に並べる：写真の縦横比どおりの枠で、同じ段は高さをそろえ、左右の端もそろえる（切り抜き・変形なし）
+function layoutGrid(m){
+  const bs=[...m.children].filter(b=>b.tagName==='BUTTON');if(!bs.length)return;
+  const W=m.clientWidth,sp=W<=560,g=sp?6:8,TH=240;
+  const ratio=b=>{if(b.classList.contains('v'))return 16/9;const im=b.querySelector('img');return im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:1.5};
+  const rows=[];let cur=[];
+  if(sp){bs.forEach((b,i)=>{cur.push(b);if(cur.length===2){rows.push(cur);cur=[]}})}   // スマホは2枚ずつ
+  else bs.forEach(b=>{cur.push(b);const R=cur.reduce((a,x)=>a+ratio(x),0);if((W-g*(cur.length-1))/R<=TH){rows.push(cur);cur=[]}});   // PCは段の高さが240px以下になったら次の段へ
+  const last=cur;
+  const place=(row,full)=>{
+    const R=row.reduce((a,x)=>a+ratio(x),0),inner=W-g*(row.length-1);
+    let h=inner/R;if(!full)h=Math.min(h,sp?W/1.5:TH);   // 最後の段は引き伸ばしすぎない
+    let used=0;row.forEach((b,k)=>{let w=ratio(b)*h;if(full&&k===row.length-1)w=inner-used-.01;used+=w;b.style.width=w.toFixed(2)+'px';b.style.height=h.toFixed(2)+'px'});   // 端数まで使って、写真の形とぴったり同じ枠にする
+  };
+  rows.forEach(r=>place(r,true));
+  if(last.length)place(last,sp||m.classList.contains('few'));   // スマホの最後の1枚と、写真が2枚以下の山は横幅いっぱいに
+}
+let gridRaf=0;
+function layoutGrids(){gridRaf=0;$('pTrips').querySelectorAll('.masonry').forEach(layoutGrid)}
+function fitRatios(root){
+  layoutGrids();
+  root.querySelectorAll('.masonry>button:not(.v) img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>{if(!gridRaf)gridRaf=requestAnimationFrame(layoutGrids)},{once:true})});   // 写真が届くたびに並べ直す
+}
+addEventListener('resize',()=>{if(!$('page').hidden&&!gridRaf)gridRaf=requestAnimationFrame(layoutGrids)});
 function watchTiles(){if(!tileIO)return;tileIO.disconnect();$('pTrips').querySelectorAll('.masonry>button').forEach(b=>{b.classList.add('pre');tileIO.observe(b)})}
 function closePage(fromHash){
   const p=$('page');if(p.hidden)return;
