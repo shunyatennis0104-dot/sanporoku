@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>山歩録</title>
-<meta name="description" content="登った山の写真と記録。山ごと・日付ごとに写真を眺めたり、地図で登った場所を見たりできます。">
+<title>山歩録（さんぽろく）｜登った山の写真と地図の記録</title>
+<meta name="description" content="登った山の写真と記録。日本地図のピンから山ごとの写真を見たり、地方や年ごとに登った山をたどったりできる個人の登山ログです。">
+<link rel="canonical" href="https://shunyatennis0104-dot.github.io/sanporoku/">
+<meta property="og:url" content="https://shunyatennis0104-dot.github.io/sanporoku/">
+<meta property="og:site_name" content="山歩録">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://shunyatennis0104-dot.github.io/sanporoku/icon-512.png">
 <meta property="og:title" content="山歩録（さんぽろく）">
-<meta property="og:description" content="登った山の写真と記録。山ごと・日付ごとに写真を眺めたり、地図で登った場所を見たりできます。">
+<meta property="og:description" content="登った山の写真と記録。日本地図のピンから山ごとの写真を見たり、地方や年ごとに登った山をたどったりできる個人の登山ログです。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="山歩録">
@@ -18,11 +23,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="site.css?v=20261227t">
+<link rel="stylesheet" href="site.css?v=20261230a">
 </head>
 <body>
 
-<h1 class="sr">山歩録</h1>   <!-- 画面には出さない。読み上げと検索のための見出し -->
+<h1 class="sr">山歩録（さんぽろく）登った山の写真と地図の記録</h1>
+<p class="sr" id="srMts"></p>   <!-- 画面には出さない。読み上げと検索のための見出し -->
 
 <main id="photos">
   <section class="mapsec">
@@ -209,7 +215,7 @@ function showTip(k){
   tipL=L.tooltip({direction:'top',className:'tip',interactive:true,offset:[0,-42],opacity:1}).setLatLng(mk.getLatLng()).setContent(`${mk._label}<span class="go" data-k="${esc(k)}">写真を見る</span>`).addTo(map);
   tipKey=k;heat(k);
 }
-map.on('click',()=>{if(touch&&tipKey)closeTips()});
+map.on('click',()=>{if(tipKey){closeTips();$('rlist').querySelectorAll('.rmt[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'))}});   // 地図の何もない所を押すと山名を閉じる
 function fitPins(){const pts=[...markers].filter(([k])=>visKeys.has(k)).map(([,x])=>x.getLatLng());if(pts.length>1)smoothFit(pts,{padding:[50,50],maxZoom:8});else if(pts.length)smoothFit([pts[0],pts[0]],{maxZoom:8});else smoothFit(jpBounds(),JPPAD)}
 // 最初の表示：日本全体を地図いっぱいに
 // 標準の表示（日本全体）。これより小さくは縮小しない
@@ -244,7 +250,7 @@ function placeRmenu(){
 let rv=0;addEventListener('resize',()=>{clearTimeout(rv);rv=setTimeout(()=>{const atMin=map.getZoom()<=map.getMinZoom()+.01;map.invalidateSize();if(atMin)initView();else{const z=map.getZoom();map.setMinZoom(0);const c=map.getCenter();map.fitBounds(jpBounds(),{...JPPAD,animate:false});const m=map.getZoom();map.setMinZoom(m);map.setView(c,Math.max(z,m),{animate:false})}},200)});
 let hot=null;
 function heat(k){if(hot===k)return;const o=markers.get(hot);if(o&&o._icon)o._icon.classList.remove('hot'),o.setZIndexOffset(o._z||0);hot=k;const m=markers.get(k);if(m&&m._icon){m._icon.classList.add('hot');m.setZIndexOffset(1000)}}
-document.addEventListener('mouseover',e=>{const c=e.target.closest('.card,.wt,.rmt');heat(c?c.dataset.k:null)});
+document.addEventListener('mouseover',e=>{const c=e.target.closest('.card,.wt,.rmt');heat(c?(c.dataset.k||c.dataset.m):tipKey)});   // 山名を出している山は、マウスが離れても大きいまま
 
 /* ---------- 絞り込み ---------- */
 function matches(t){
@@ -262,7 +268,9 @@ function tile(x,i,cls=''){
 }
 
 /* ---------- 一覧 ---------- */
+function srMountains(){const el=$('srMts');if(!el||!trips.length)return;const ms=mountains(trips);el.textContent='登った山：'+ms.map(g=>g.name+(g.pref?'（'+g.pref+'）':'')).join('、')}
 function render(){
+  srMountains();
   const before=!firstRender&&!calm?snapshot():null;
   const all=mountains(trips);
   const photos=trips.reduce((a,t)=>a+(t.media||[]).filter(m=>m.type==='image').length,0);
@@ -378,19 +386,34 @@ function buildRegions(){
     const name=REGIONS.find(r=>r[0]===region)[1],codes=RCODES[region];
     const ms=mountains(trips).filter(g=>g.lat!=null&&codes.includes(prefCode(g))).sort((a,b)=>b.lat-a.lat);
     l.innerHTML=`<button class="rhead" data-r="all" aria-label="${name}を閉じて地方の一覧に戻る"><span>${name}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`
-      +(ms.length?ms.map(g=>`<button class="rmt" data-k="${esc(g.key)}">${esc(g.name)}</button>`).join(''):'<span class="rnone">まだ記録がありません</span>');
+      +(ms.length?ms.map(g=>`<button class="rmt" data-m="${esc(g.key)}">${esc(g.name)}</button>`).join(''):'<span class="rnone">まだ記録がありません</span>');
   }
   if(!calm){l.classList.add('swap');nf(()=>l.classList.remove('swap'))}   // 入れ替わる時はふわっと
   if(region==='all')placeRmenu();
 }
 function setRegion(id,move=true){
   const changed=region!==id;region=id;
-  if(changed){buildRegions();markers.forEach((m,k)=>setDim(m,!visKeys.has(k)))}   // 地方を選ぶと全部赤、地方を閉じると年の絞り込みどおりに戻す
+  if(changed){closeTips();buildRegions();markers.forEach((m,k)=>setDim(m,!visKeys.has(k)))}   // 地方を選ぶと全部赤、地方を閉じると年の絞り込みどおりに戻す
   if(!move)return;
   if(id==='all')smoothFit(jpBounds(),JPPAD);
   else{const b=L.latLngBounds(REGIONS.find(r=>r[0]===id)[2]);markers.forEach((m,k)=>{const ll=m.getLatLng();if(id==='ks'&&ll.lat<30)b.extend(ll)});const lw=$('rmenu').offsetWidth;smoothFit(b,{paddingTopLeft:[lw+24,20],paddingBottomRight:[20,20]})}   // 左の一覧に隠れない範囲で寄る   // 沖縄の山を登録した時は沖縄まで入れる
 }
-$('rlist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;setRegion(b.dataset.r)};   // 山の名前を押した時は、ふつうのカードと同じくその山のページが開く   // 選んでいる地方をもう一度押すと、日本全体に戻る
+$('rlist').onclick=e=>{
+  const m=e.target.closest('[data-m]');
+  if(m){focusMt(m.dataset.m);return}
+  const b=e.target.closest('[data-r]');if(b)setRegion(b.dataset.r);
+};
+// 一覧の山の名前を押した時：その山のピンが大きくなり、山名と「写真を見る」が出る（写真へは「写真を見る」から）
+function focusMt(k){
+  const mk=markers.get(k);if(!mk)return;
+  $('rlist').querySelectorAll('.rmt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));
+  const sz=map.getSize(),pt=map.latLngToContainerPoint(mk.getLatLng()),lw=$('rmenu').offsetWidth+24;
+  if(pt.x<lw||pt.x>sz.x-20||pt.y<60||pt.y>sz.y-10){   // 一覧に隠れる所や地図の外にある時だけ、ピンが見える所まで動かす
+    const c=map.containerPointToLatLng([(lw+sz.x)/2,sz.y/2]),ctr=map.getCenter(),ll=mk.getLatLng();
+    map.panTo([ctr.lat+(ll.lat-c.lat),ctr.lng+(ll.lng-c.lng)],{animate:!calm,duration:.4});
+    setTimeout(()=>showTip(k),calm?0:420);
+  }else showTip(k);
+}   // 選んでいる地方をもう一度押すと、日本全体に戻る
 
 // G. 選んでいる年の黒い丸：前の位置から新しい位置へ0.4秒で滑る
 function placePill(from){
@@ -416,7 +439,7 @@ function openMt(key,tripId){
   }).join('');
   $('pMap').hidden=g.lat==null;
   $('pMapBox').hidden=g.lat==null;   // 場所が分からない山は、地図を出さない
-  watchTiles();
+  fitRatios($('pTrips'));watchTiles();
   closeTips();initView();   // 写真に移ったら地図は標準（日本全体）に戻す
   const p=$('page');p.classList.remove('open');p.hidden=false;void p.offsetHeight;document.body.style.overflow='hidden';   // 一度描画してから開く（下からせり上がる動きのため）
   pageOpenedAt=performance.now();
@@ -460,6 +483,8 @@ const tileIO=('IntersectionObserver' in window)&&!calm&&!touch?new IntersectionO
     setTimeout(()=>{c.style.transitionDelay='';c.classList.remove('pre','in')},600+d*1000);
   });
 },{root:$('page'),rootMargin:'0px 0px -4% 0px'}):null;
+// 写真が読み込まれたら、その写真の縦横比を枠に伝える（段の高さをそろえるため）
+function fitRatios(root){root.querySelectorAll('.masonry>button:not(.v) img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.parentNode.style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(4))};if(im.complete)set();else im.addEventListener('load',set,{once:true})})}
 function watchTiles(){if(!tileIO)return;tileIO.disconnect();$('pTrips').querySelectorAll('.masonry>button').forEach(b=>{b.classList.add('pre');tileIO.observe(b)})}
 function closePage(fromHash){
   const p=$('page');if(p.hidden)return;
